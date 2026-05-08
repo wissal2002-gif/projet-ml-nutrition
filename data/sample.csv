@@ -1,0 +1,101 @@
+source,product_name,category,energy_kcal,carbohydrates_g,sugars_g,fat_g,saturated_fat_g,proteins_g,salt_g,fiber_g,nutriscore_grade,nova_group,additives_count,is_organic,glycemic_load,sugar_fiber_ratio,is_high_sugar,is_high_fiber,nutriscore_numeric,diabetic_risk
+OFF,Boulettes à l’italienne,meals,197.0,7.0,2.4,13.0,5.0,13.0,1.0,1.6,c,3.0,0,0,0.168,0.923076923076923,0,0,3,0
+OFF,Pomme Noisette,snacks,457.0,63.0,11.0,17.0,1.5,10.0,0.01,5.9,b,4.0,2,0,6.93,1.5942028985507246,1,1,2,0
+USDA,"AIRHEADS CANDY, AIRHEADS",Candy,400.0,91.4,54.3,4.29,0.0,0.0,43.0,0.0,unknown,,0,0,49.6302,54.3,1,0,3,1
+OFF,Beurre aux cristaux de sel de Guérande,dairies,726.0,0.7,0.7,80.0,57.0,0.8,2.6,0.0,e,2.0,0,0,0.0048999999999999,0.7,0,0,5,0
+OFF,Coca-Cola Original,beverages-and-beverages-preparations,42.0,10.6,10.6,0.0,0.0,0.0,0.0,1.5,e,4.0,3,0,1.1236,10.6,1,0,5,1
+OFF,NAKD PROTEIN - Cacao noisette - 45g (16x1p),snacks,424.0,33.0,28.0,22.0,3.5,16.0,0.01,16.0,not-applicable,4.0,0,0,9.24,1.6470588235294117,1,1,3,0
+OFF,Galettes de maïs soufflé,plant-based-foods-and-beverages,388.0,72.0,1.4,5.2,0.7,7.9,0.25,9.6,a,3.0,0,1,1.008,0.1320754716981132,0,1,1,0
+OFF,Maíz dulce,plant-based-foods-and-beverages,75.0,9.3,4.7,2.3,0.5,2.6,0.4925,1.5,b,3.0,0,0,0.4371000000000001,4.7,0,0,2,0
+USDA,"CARROT CAKE SANDWICH COOKIE, CARROT CAKE",Cookies & Biscuits,576.0,66.7,39.4,30.3,12.1,3.03,394.0,3.0,unknown,,0,0,26.2798,9.85,1,0,3,1
+OFF,Datteln entsteint,plant-based-foods-and-beverages,296.0,67.0,55.0,0.5,0.2,2.3,0.03,8.7,c,1.0,0,1,36.85,5.670103092783505,1,1,3,0
+USDA,"SUPREME SODA, GRAPE",Soda,42.0,10.4,10.4,0.0,2.2,0.0,3.0,1.5,unknown,,0,0,1.0816,10.4,1,0,3,0
+OFF,7up,beverages-and-beverages-preparations,19.0,5.0,5.0,0.0,0.0,0.0,0.022,1.5,c,,0,0,0.25,5.0,0,0,3,0
+OFF,Rillettes du Mans - La véritable,meats-and-their-products,431.0,0.4,0.2,40.5,15.2,16.2,1.13,1.5,e,3.0,0,0,0.0008,0.2,0,0,5,0
+OFF,Mini fourrés Cacao,snacks,480.0,71.0,24.0,20.0,12.0,3.3,0.39,2.1,e,4.0,3,1,17.04,7.741935483870967,1,0,5,1
+OFF,Danacol fruits panache 125 g x 8,dairies,48.0,6.3,6.0,0.5,0.1,4.3,0.18,4.3,a,4.0,11,0,0.3779999999999999,1.1320754716981132,0,0,1,0
+OFF,M&M's peanut,snacks,524.416135881104,59.447983014862,53.0785562632696,25.4777070063694,10.6157112526539,9.76645435244161,0.106157112526539,1.5,e,4.0,11,0,31.55413111192248,53.0785562632696,1,0,5,1
+OFF,Escalope cordon bleu de dinde,meats-and-their-products,201.0,16.0,1.4,9.0,2.2,13.0,1.2,2.0,c,4.0,4,0,0.2239999999999999,0.4666666666666666,0,0,3,0
+OFF,Pain de mie extra-moelleux nature,plant-based-foods-and-beverages,280.0,51.0,3.7,4.2,0.4,8.3,0.885,2.7,c,4.0,0,0,1.887,1.0,0,0,3,0
+OFF,Crunchy Oats 'n Honey Granola Bars,plant-based-foods-and-beverages,452.380952380952,69.0476190476191,26.1904761904762,16.6666666666667,2.38095238095238,7.14285714285714,0.833333333333333,4.76190476190476,d,4.0,4,0,18.08390022675739,4.5454545454545485,1,0,4,1
+OFF,Schweppes Agrumes Zero,plant-based-foods-and-beverages,2.3,0.0,0.3,0.0,0.0,0.0,0.0,0.0,c,4.0,8,0,0.0,0.3,0,0,3,0
+OFF,Rough Oatcakes,snacks,445.0,55.8,0.7,17.5,6.1,11.0,1.46,10.4,d,3.0,2,0,0.3905999999999999,0.0614035087719298,0,1,4,0
+OFF,"Smoothie ananas, banane & coco",plant-based-foods-and-beverages,66.0,14.0,12.0,0.7,0.6,0.8,0.01,1.1,e,,0,0,1.68,5.714285714285714,1,0,5,0
+USDA,"Candies, confectioner's coating, butterscotch",Sweets,539.0,67.1,67.1,29.0,24.1,2.2,89.0,0.0,unknown,,0,0,45.02409999999999,67.1,1,0,3,1
+OFF,Skyr Danone,dairies,57.0,3.9,3.9,0.2,0.1,10.0,0.0875,0.0,a,1.0,0,0,0.1520999999999999,3.9,0,0,1,0
+USDA,"CANDY GEMS MARSHMALLOW TREAT, CANDY GEMS MARSHMALLOW",Candy,400.0,76.5,42.4,9.41,5.88,2.35,306.0,0.0,unknown,,0,0,32.436,42.4,1,0,3,1
+USDA,"COOKIES UNITED, CASPER DECORATED COOKIE",Cookies & Biscuits,440.0,76.0,32.0,14.0,7.0,4.0,360.0,0.0,unknown,,0,0,24.32,32.0,1,0,3,1
+OFF,Rôti de Poulet - 100% filet,meats-and-their-products,109.333333333333,0.5,0.5,2.2,0.7,22.0,2.25,1.5,d,4.0,2,0,0.0025,0.5,0,0,4,0
+OFF,Cereales rellenos de crema de cacao y avellana sin gluten,plant-based-foods-and-beverages,461.0,69.0,24.4,17.3,2.8,6.0,0.49,2.0,d,4.0,7,0,16.836,8.133333333333333,1,0,4,1
+USDA,"BIRTHDAY CAKE CREAMY GREEK YOGURT BARS, BIRTHDAY CAKE",Ice Cream & Frozen Yogurt,145.0,30.29084507042255,19.4,1.61,0.81,8.06,89.0,0.0,unknown,,0,0,0.0,19.4,1,0,3,0
+OFF,"Spécialité laitière sucrée aux fruits à base de Fromage Frais, aromatisée (enrichie en vitamine D)",dairies,88.0,10.4,9.9,2.4,1.6,5.3,0.12,0.1,b,4.0,0,0,1.0296,9.0,0,0,2,0
+USDA,"SODA, BIRCH BEER",Other Drinks,48.0,11.6,11.6,0.0,2.2,0.0,8.0,1.5,unknown,,0,0,1.3456,11.6,1,0,3,0
+OFF,Almond Breeze almondmilk UNSWEETENED Vanilla,beverages-and-beverages-preparations,12.5,0.416666666666667,0.0,1.04166666666667,0.0,0.416666666666667,0.177083333333333,0.416666666666667,b,4.0,3,0,0.0,0.0,0,0,2,0
+OFF,Pasta Per Lasagne x 6 feuilles,plant-based-foods-and-beverages,276.0,53.0,0.8,2.2,0.9,9.9,0.07,2.4,a,3.0,0,0,0.424,0.2352941176470588,0,0,1,0
+OFF,British Victoria Blackberries,plant-based-foods-and-beverages,32.0,5.1,5.1,0.2,0.1,0.9,0.1,3.1,a,1.0,0,0,0.2601,1.2439024390243902,0,0,1,0
+OFF,hacendado+proteinas,beverages-and-beverages-preparations,50.7142857142857,4.17857142857143,3.89285714285714,0.392857142857143,0.25,7.14285714285714,0.119642857142857,1.5,b,,0,0,0.1626658163265305,3.89285714285714,0,0,2,0
+USDA,"RED VELVET CAKE CHOCOLATE ICE CREAM WITH RED VELVET CAKE DOUGH PIECES, RED VELVET CAKE",Ice Cream & Frozen Yogurt,250.0,23.8,21.2,15.0,8.75,5.0,81.0,0.0,unknown,,0,0,5.0456,21.2,1,0,3,0
+USDA,"ICE CREAM, COOKIES & CREAM, COOKIES & CREAM",Ice Cream & Frozen Yogurt,206.0,27.9,22.1,10.3,6.62,2.94,110.0,0.0,unknown,,0,0,6.165900000000001,22.1,1,0,3,0
+OFF,Melocotón,beverages-and-beverages-preparations,55.0,13.9,13.9,0.0,0.0,0.3,0.025,1.5,e,3.0,2,0,1.9321,13.9,1,0,5,0
+USDA,BIRTHDAY CAKE LIGHT CAKE MIX,"Cake, Cookie & Cupcake Mixes",340.0,70.0,16.0,10.0,6.0,10.0,540.0,2.0,unknown,,0,0,11.2,5.333333333333333,1,0,3,0
+OFF,Orange juice smooth,plant-based-foods-and-beverages,42.0,9.4,8.8,0.0,0.0,0.71,0.0,0.68,b,,0,0,0.8272000000000002,5.238095238095238,0,0,2,0
+OFF,Fromage frais sucré aromatisé enrichi en vitamine D,dairies,93.9292543021032,11.8,11.4,2.4,1.6,5.3,0.12,1.5,c,4.0,4,0,1.3452000000000002,11.4,1,0,3,0
+OFF,Raib banan sghir,beverages,76.0,13.0,13.0,1.6,0.0,2.5,0.0,1.5,e,4.0,0,0,1.69,13.0,1,0,5,1
+USDA,CANDY CANE ALMONDS,"Popcorn, Peanuts, Seeds & Related Snacks",550.0,52.5,45.0,35.0,20.0,7.5,25.0,2.5,unknown,,0,0,23.625,12.857142857142858,1,0,3,1
+OFF,Blanc de Dinde  - 25% de sel*,meats-and-their-products,104.0,0.7,0.7,1.5,0.5,22.0,1.4,0.5,a,4.0,2,0,0.0048999999999999,0.4666666666666666,0,0,1,0
+OFF,Emirates Dates,plant-based-foods-and-beverages,325.0,76.0,66.4,0.4,0.0,5.38461538461539,0.02425,6.8,unknown,1.0,0,0,50.464000000000006,8.512820512820515,1,1,3,0
+USDA,CANDY FRIANDISE,Candy,350.0,90.0,70.0,0.0,2.2,0.0,38.0,1.5,unknown,,0,0,63.0,70.0,1,0,3,1
+USDA,BIRTHDAY CAKE COOKIES WITH BIRTHDAY CAKE FLAVORED VANILLA AND CHOCOLATE ICING,Cookies & Biscuits,447.0,65.8,42.1,18.4,7.89,2.63,368.0,0.0,unknown,,0,0,27.7018,42.1,1,0,3,1
+OFF,Riz thaï Bio,plant-based-foods-and-beverages,350.0,78.0,0.3,0.6,0.1,7.4,0.0,1.4,b,1.0,0,1,0.2339999999999999,0.125,0,0,2,0
+USDA,TWISTS CANDY,Candy,400.0,86.7,46.7,1.67,1.67,3.33,17.0,1.5,unknown,,0,0,40.4889,46.7,1,0,3,1
+OFF,Cocktail Pulpe,beverages-and-beverages-preparations,25.0,4.9000000953674,4.9000000953674,0.10000000149012,0.0,0.89999997615814,0.0,1.5,b,,0,0,0.2401000093460052,4.9000000953674,0,0,2,0
+OFF,Mini Apples,plant-based-foods-and-beverages,54.0,11.1,0.5,0.5,0.1,0.6,0.7,12.0,unknown,,0,0,0.0555,0.0384615384615384,0,1,3,0
+USDA,"Snacks, rice cakes, brown rice, multigrain, unsalted",Snacks,387.0,80.1,9.1,3.5,0.56,8.5,4.0,1.5,unknown,,0,0,0.0,0.0,0,0,3,0
+OFF,Arroz SOS,plant-based-foods-and-beverages,351.0,77.0,0.0,1.3,0.4,7.3,0.0,1.3,b,1.0,0,0,0.0,0.0,0,0,2,0
+USDA,"BIRTHDAY CAKE BASH ENERGY DRINK, BIRTHDAY CAKE BASH",Soda,0.0,0.0,0.0,0.0,0.0,0.0,8.0,0.0,unknown,,0,0,0.0,0.0,0,0,3,0
+USDA,"COOKIES & CREAM FLAVORED TRAIL MIX, COOKIES & CREAM","Popcorn, Peanuts, Seeds & Related Snacks",515.0,54.6,42.4,33.3,12.1,9.09,197.0,21.2,unknown,,0,0,23.1504,1.90990990990991,1,1,3,0
+USDA,RED VELVET  CAKE,"Cakes, Cupcakes, Snack Cakes",413.0,52.0,41.3,21.3,9.33,4.0,400.0,0.0,unknown,,0,0,21.476,41.3,1,0,3,1
+OFF,AQUA CARPATICA,beverages-and-beverages-preparations,304.0,0.0,0.0,0.0,0.0,0.0,0.007,0.0,b,1.0,0,0,0.0,0.0,0,0,2,0
+OFF,"Ricotta au lait pasteurisé 9% de MG, 250g",dairies,125.0,3.0,3.0,9.0,6.3,8.0,0.25,0.0,c,4.0,0,0,0.09,3.0,0,0,3,0
+OFF,Good Day - Cashew Cookies,snacks,512.0,67.0,22.0,24.0,11.0,7.0,0.0,0.0,unknown,4.0,2,0,14.74,22.0,1,0,3,1
+USDA,"BIRTHDAY CAKE DONUTS, BIRTHDAY CAKE","Cakes, Cupcakes, Snack Cakes",424.0,58.6,36.4,20.2,10.1,3.03,343.0,1.0,unknown,,0,0,21.3304,18.2,1,0,3,1
+OFF,Les bons plans - Panés de poulet X 10,meats-and-their-products,252.0,16.0,1.1,15.0,2.6,12.0,0.9,2.3,c,4.0,1,0,0.176,0.3333333333333333,0,0,3,0
+USDA,CHOCOLATE LAVA CAKE,"Cake, Cookie & Cupcake Mixes",435.0,47.8,29.4,22.8,4.35,5.43,261.0,3.3,unknown,,0,0,14.0532,6.837209302325581,1,0,3,0
+OFF,Activia,dairies,64.0,9.9,5.5,1.2,0.8,2.7,0.0,1.5,a,,0,0,0.5445,2.2,0,0,1,0
+USDA,"COOKIES, RAISINS",Cookies & Biscuits,480.0,68.0,28.0,20.0,8.0,4.0,540.0,4.0,unknown,,0,0,19.04,5.6,1,0,3,0
+OFF,Petits boudoirs - Biscuit aux nourrissons,snacks,467.0,78.5,32.0,14.2,1.5,5.5,0.08,1.4,not-applicable,3.0,2,1,25.12,13.333333333333334,1,0,3,1
+OFF,Ovomaltine Barres,snacks,441.0,67.3,50.0,13.8,8.0,10.0,0.6,1.5,e,4.0,1,0,33.65,50.0,1,0,5,1
+OFF,Le Palet Breton,snacks,503.0,63.0,22.0,25.0,17.0,5.6,0.9,1.9,e,4.0,3,0,13.86,7.586206896551724,1,0,5,1
+OFF,lurpak plant based,plant-based-foods-and-beverages,683.0,1.6,0.8,75.0,19.0,0.2,1.18,1.5,d,2.0,0,0,0.0128,0.8,0,0,4,0
+OFF,Whitworth whole cranberries,plant-based-foods-and-beverages,345.0,78.6,65.3,2.0,0.4,0.4,0.06,5.5,d,3.0,0,0,51.32579999999999,10.046153846153846,1,1,4,1
+OFF,Kipferl,snacks,537.0,55.0,23.0,31.0,12.0,8.3,0.25,2.6,e,4.0,3,0,12.65,6.388888888888888,1,0,5,1
+USDA,"COOKIE DOUGH FLAVORED PROTEIN BARS, COOKIE DOUGH","Snack, Energy & Granola Bars",413.0,37.0,8.7,17.4,13.0,34.8,163.0,10.9,unknown,,0,0,3.219,0.7310924369747899,0,1,3,0
+OFF,Cornish Clotted Cream,dairies,230.0,21.0,17.3,15.0,9.5,3.1,0.1,0.2,d,4.0,4,0,3.633,14.416666666666668,1,0,4,0
+OFF,Детски пуешки кренвирши,meats-and-their-products,190.0,0.9,0.9,14.0,4.3,15.0,0.7,1.5,unknown,,0,0,0.0081,0.9,0,0,3,0
+OFF,FRAMBUESAS BAÑADAS EN CHOCOLATE BLANCO Y LECHE,snacks,360.0,36.4,33.6,21.6,0.0,5.2,0.0,1.2,d,4.0,1,0,12.2304,15.272727272727272,1,0,4,0
+OFF,Lait 1/2 ecreme uht bio bq 1l merci!,dairies,46.0,4.8,4.8,1.6,1.0,3.3,0.1,0.0,b,1.0,0,1,0.2304,4.8,0,0,2,0
+USDA,"KELLY'S CANDY KITCHEN, PARTY MIX CANDY",Candy,411.0,96.4,96.4,0.0,0.0,0.0,0.0,1.5,unknown,,0,0,92.9296,96.4,1,0,3,1
+OFF,Choc Shot,beverages-and-beverages-preparations,264.0,52.7,45.1,3.9,1.7,2.5,0.0,7.5,d,4.0,0,0,23.7677,5.305882352941176,1,1,4,1
+OFF,Skinny Crunch Light Salted Caramel,snacks,329.576330884572,55.0,14.0,4.2,1.6,4.5,0.43,27.0,c,4.0,4,0,7.7,0.5,1,1,3,0
+OFF,Ftoury Fromage Blanc,dairies,225.0,4.0,0.0,21.0,0.0,6.0,0.4,0.0,b,4.0,0,0,0.0,0.0,0,0,2,0
+USDA,"SUGAR COOKIE SNACKABLE MARSHMALLOWS, SUGAR COOKIE",Candy,333.0,76.7,60.0,0.0,2.2,3.33,150.0,1.5,unknown,,0,0,46.02,60.0,1,0,3,1
+OFF,Sour Cream & Onion chips,plant-based-foods-and-beverages,511.0,54.0,5.9,29.0,2.7,6.1,1.2,4.9,d,4.0,8,0,3.1860000000000004,1.0,0,0,4,0
+OFF,Pain de mie moule ouvert,plant-based-foods-and-beverages,258.0,49.0,3.4,2.5,0.5,8.2,0.94,3.2,c,4.0,2,0,1.666,0.8095238095238094,0,0,3,0
+OFF,Yogur Griego Azúcar de Caña,dairies,150.0,11.3,11.3,10.0,7.0,3.7,0.012,1.5,c,3.0,0,0,1.2769,11.3,1,0,3,0
+OFF,NESTLE LION céréales 675g​,plant-based-foods-and-beverages,406.0,73.2,24.5,7.4,1.1,8.1,0.4,7.0,c,4.0,1,0,17.934,3.0625,1,1,3,0
+USDA,HEALTHY SODA COLA,Soda,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,unknown,,0,0,0.0,0.0,0,0,3,0
+OFF,Galettes Bretonnes Spécialité de Pont-Aven au beurre,snacks,512.0,65.0,30.0,25.0,17.0,6.0,0.88,1.6,e,3.0,0,0,19.5,11.538461538461538,1,0,5,1
+OFF,Tartines craquantes bio cacao,plant-based-foods-and-beverages,393.0,83.0,15.0,2.3,1.0,7.7,0.06,3.9,c,3.0,0,1,12.45,3.061224489795918,1,0,3,0
+OFF,Emincés de Poulet Rôtis,meats-and-their-products,171.0,1.1,1.1,8.3,2.0,23.0,1.4,0.5,b,4.0,2,0,0.0121,0.7333333333333334,0,0,2,0
+OFF,"Lebkuchen Hearts, Pretzels & Stars Zartbitter",snacks,388.0,64.9,33.0,10.7,6.6,6.1,0.22,3.7,e,4.0,3,0,21.417,7.0212765957446805,1,0,5,1
+OFF,Raspberry & Apple Soft Oaty Bars,plant-based-foods-and-beverages,411.0,55.0,22.0,15.0,1.9,7.5,0.01,13.0,b,4.0,0,1,12.1,1.5714285714285714,1,1,2,0
+OFF,Matin Chocolat,snacks,438.0,61.0,18.0,15.0,2.3,10.0,0.19,9.4,c,4.0,4,0,10.98,1.7307692307692306,1,1,3,0
+OFF,Danone skyr 140 g x 2 nature,dairies,57.0,3.9,3.9,0.2,0.1,10.0,0.09,1.5,a,1.0,0,0,0.1520999999999999,3.9,0,0,1,0
+OFF,Pur jus de pomme de France filière pet 1l,beverages-and-beverages-preparations,44.0,10.0,9.8,0.5,0.1,0.5,0.01,0.5,c,1.0,0,0,0.98,6.533333333333334,0,0,3,0
+OFF,Pruneaux d'agen avec noyaux,plant-based-foods-and-beverages,250.0,55.0,37.0,0.5,0.05,1.4,0.01,6.5,c,1.0,0,0,20.35,4.933333333333334,1,1,3,0
+OFF,"Fromage blanc nature 7,6% MG",dairies,108.0,4.3,4.1,7.6,5.0,5.7,0.13,1.5,c,3.0,0,0,0.1762999999999999,4.1,0,0,3,0
+OFF,Skyr nature (8x Nature),dairies,57.0,3.6,3.6,0.5,0.1,9.5,0.035,1.5,a,1.0,0,0,0.1296,3.6,0,0,1,0
+OFF,Flocons d'avoine complète 500g,plant-based-foods-and-beverages,369.0,60.0,1.1,6.8,1.2,12.0,0.05,10.0,a,1.0,0,0,0.66,0.1,0,1,1,0
+OFF,Bio Hafer,beverages-and-beverages-preparations,37.0,5.6,3.3,1.2,0.2,0.4,0.08,1.0,c,4.0,0,1,0.1847999999999999,1.65,0,0,3,0
+OFF,Seedless White Grapes,plant-based-foods-and-beverages,67.0,15.2,15.2,0.2,0.1,0.7,0.01,0.7,a,1.0,0,0,2.3104,8.941176470588236,1,0,1,0
+OFF,Original Beef Mini Stick,meats-and-their-products,321.428571428572,0.0,0.0,21.4285714285714,10.7142857142857,4.0,3.03571428571429,0.0,e,3.0,0,0,0.0,0.0,0,0,5,0

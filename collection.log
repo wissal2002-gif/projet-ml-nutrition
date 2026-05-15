@@ -1,0 +1,291 @@
+2026-05-07 23:09:36,850 [INFO] ═══════════════════════════════════════════════════════
+2026-05-07 23:09:36,850 [INFO]   COLLECTE DATASET — RISQUE DIABÉTIQUE
+2026-05-07 23:09:36,851 [INFO]   Démarrage : 2026-05-07 23:09:36
+2026-05-07 23:09:36,851 [INFO] ═══════════════════════════════════════════════════════
+2026-05-07 23:09:36,851 [INFO] 
+[1/7] Collecte Open Food Facts...
+2026-05-07 23:09:42,578 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=1&json=1 — retry dans 5s.
+2026-05-07 23:10:25,998 [INFO] [OFF] Page   1 | cat=beverages                 | + 74 produits | total=    74
+2026-05-07 23:10:46,685 [INFO] [OFF] Page   2 | cat=beverages                 | + 67 produits | total=   141
+2026-05-07 23:11:00,507 [INFO] [OFF] Page   3 | cat=beverages                 | + 82 produits | total=   223
+2026-05-07 23:11:02,149 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=4&json=1 — retry dans 5s.
+2026-05-07 23:11:08,598 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=4&json=1 — retry dans 5s.
+2026-05-07 23:11:15,149 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=4&json=1 — retry dans 5s.
+2026-05-07 23:12:00,084 [INFO] [OFF] Page   4 | cat=beverages                 | + 75 produits | total=   298
+2026-05-07 23:12:06,864 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=5&json=1 — retry dans 5s.
+2026-05-07 23:12:14,442 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=5&json=1 — retry dans 5s.
+2026-05-07 23:12:20,891 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=5&json=1 — retry dans 5s.
+2026-05-07 23:12:39,862 [INFO] [OFF] Page   5 | cat=beverages                 | + 76 produits | total=   374
+2026-05-07 23:12:50,693 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=6&json=1 — retry dans 5s.
+2026-05-07 23:13:08,103 [INFO] [OFF] Page   6 | cat=beverages                 | + 79 produits | total=   453
+2026-05-07 23:13:16,081 [INFO] [OFF] Page   7 | cat=beverages                 | + 85 produits | total=   538
+2026-05-07 23:13:16,184 [INFO] [OFF] 💾 Sauvegarde partielle : 538 produits.
+2026-05-07 23:13:22,481 [INFO] [OFF] Page   8 | cat=beverages                 | + 73 produits | total=   611
+2026-05-07 23:13:23,674 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=9&json=1 — retry dans 5s.
+2026-05-07 23:13:36,380 [INFO] [OFF] Page   9 | cat=beverages                 | + 75 produits | total=   686
+2026-05-07 23:13:43,536 [INFO] [OFF] Page  10 | cat=beverages                 | + 81 produits | total=   767
+2026-05-07 23:13:45,270 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=11&json=1 — retry dans 5s.
+2026-05-07 23:13:51,624 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=11&json=1 — retry dans 5s.
+2026-05-07 23:14:03,552 [INFO] [OFF] Page  11 | cat=beverages                 | + 82 produits | total=   849
+2026-05-07 23:14:05,750 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=12&json=1 — retry dans 5s.
+2026-05-07 23:14:12,102 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=12&json=1 — retry dans 5s.
+2026-05-07 23:14:23,086 [INFO] [OFF] Page  12 | cat=beverages                 | + 74 produits | total=   923
+2026-05-07 23:14:30,350 [INFO] [OFF] Page  13 | cat=beverages                 | + 80 produits | total=  1003
+2026-05-07 23:14:30,737 [INFO] [OFF] 💾 Sauvegarde partielle : 1003 produits.
+2026-05-07 23:14:38,525 [INFO] [OFF] Page  14 | cat=beverages                 | + 79 produits | total=  1082
+2026-05-07 23:14:40,269 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=beverages&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=15&json=1 — retry dans 5s.
+2026-05-07 23:15:04,944 [INFO] [OFF] Page  15 | cat=beverages                 | + 78 produits | total=  1160
+2026-05-07 23:15:19,815 [INFO] [OFF] Page  16 | cat=beverages                 | + 79 produits | total=  1239
+2026-05-07 23:15:35,997 [INFO] [OFF] Page  17 | cat=beverages                 | + 81 produits | total=  1320
+2026-05-07 23:15:53,288 [INFO] [OFF] Page  18 | cat=beverages                 | + 82 produits | total=  1402
+2026-05-07 23:16:07,268 [INFO] [OFF] Page  19 | cat=beverages                 | + 78 produits | total=  1480
+2026-05-07 23:16:15,432 [INFO] [OFF] Page   1 | cat=snacks                    | + 98 produits | total=  1578
+2026-05-07 23:16:15,826 [INFO] [OFF] 💾 Sauvegarde partielle : 1578 produits.
+2026-05-07 23:16:22,804 [INFO] [OFF] Page   2 | cat=snacks                    | + 95 produits | total=  1673
+2026-05-07 23:16:30,150 [INFO] [OFF] Page   3 | cat=snacks                    | + 94 produits | total=  1767
+2026-05-07 23:16:38,167 [INFO] [OFF] Page   4 | cat=snacks                    | + 94 produits | total=  1861
+2026-05-07 23:16:39,899 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=5&json=1 — retry dans 5s.
+2026-05-07 23:16:53,906 [INFO] [OFF] Page   5 | cat=snacks                    | + 95 produits | total=  1956
+2026-05-07 23:16:56,043 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=6&json=1 — retry dans 5s.
+2026-05-07 23:17:03,337 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=6&json=1 — retry dans 5s.
+2026-05-07 23:17:15,541 [INFO] [OFF] Page   6 | cat=snacks                    | + 93 produits | total=  2049
+2026-05-07 23:17:16,074 [INFO] [OFF] 💾 Sauvegarde partielle : 2049 produits.
+2026-05-07 23:17:24,607 [INFO] [OFF] Page   7 | cat=snacks                    | + 94 produits | total=  2143
+2026-05-07 23:17:32,726 [INFO] [OFF] Page   8 | cat=snacks                    | + 96 produits | total=  2239
+2026-05-07 23:17:34,779 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=9&json=1 — retry dans 5s.
+2026-05-07 23:17:40,998 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=9&json=1 — retry dans 5s.
+2026-05-07 23:17:52,834 [INFO] [OFF] Page   9 | cat=snacks                    | + 95 produits | total=  2334
+2026-05-07 23:18:00,207 [INFO] [OFF] Page  10 | cat=snacks                    | + 96 produits | total=  2430
+2026-05-07 23:18:02,407 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=11&json=1 — retry dans 5s.
+2026-05-07 23:18:08,550 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=11&json=1 — retry dans 5s.
+2026-05-07 23:18:15,206 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=11&json=1 — retry dans 5s.
+2026-05-07 23:18:21,355 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=11&json=1 — retry dans 5s.
+2026-05-07 23:18:34,276 [INFO] [OFF] Page  11 | cat=snacks                    | + 96 produits | total=  2526
+2026-05-07 23:18:34,921 [INFO] [OFF] 💾 Sauvegarde partielle : 2526 produits.
+2026-05-07 23:18:36,477 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=12&json=1 — retry dans 5s.
+2026-05-07 23:18:50,866 [INFO] [OFF] Page  12 | cat=snacks                    | + 96 produits | total=  2622
+2026-05-07 23:18:58,112 [INFO] [OFF] Page  13 | cat=snacks                    | + 97 produits | total=  2719
+2026-05-07 23:19:18,618 [INFO] [OFF] Page  14 | cat=snacks                    | + 94 produits | total=  2813
+2026-05-07 23:19:21,670 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=15&json=1 — retry dans 5s.
+2026-05-07 23:19:51,473 [INFO] [OFF] Page  15 | cat=snacks                    | + 97 produits | total=  2910
+2026-05-07 23:19:59,561 [INFO] [OFF] Page  16 | cat=snacks                    | + 92 produits | total=  3002
+2026-05-07 23:20:00,339 [INFO] [OFF] 💾 Sauvegarde partielle : 3002 produits.
+2026-05-07 23:20:02,923 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=17&json=1 — retry dans 5s.
+2026-05-07 23:20:11,014 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=17&json=1 — retry dans 5s.
+2026-05-07 23:20:20,027 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=17&json=1 — retry dans 5s.
+2026-05-07 23:20:37,759 [INFO] [OFF] Page  17 | cat=snacks                    | + 97 produits | total=  3099
+2026-05-07 23:20:39,600 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=18&json=1 — retry dans 5s.
+2026-05-07 23:20:45,835 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=snacks&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=18&json=1 — retry dans 5s.
+2026-05-07 23:20:57,710 [INFO] [OFF] Page  18 | cat=snacks                    | + 93 produits | total=  3192
+2026-05-07 23:21:05,399 [INFO] [OFF] Page  19 | cat=snacks                    | + 93 produits | total=  3285
+2026-05-07 23:21:12,920 [INFO] [OFF] Page   1 | cat=dairy                     | + 79 produits | total=  3364
+2026-05-07 23:21:14,673 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=2&json=1 — retry dans 5s.
+2026-05-07 23:21:20,779 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=2&json=1 — retry dans 5s.
+2026-05-07 23:21:27,199 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=2&json=1 — retry dans 5s.
+2026-05-07 23:21:33,356 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=2&json=1 — retry dans 5s.
+2026-05-07 23:21:45,032 [INFO] [OFF] Page   2 | cat=dairy                     | + 84 produits | total=  3448
+2026-05-07 23:21:51,688 [INFO] [OFF] Page   3 | cat=dairy                     | + 87 produits | total=  3535
+2026-05-07 23:21:53,506 [INFO] [OFF] 💾 Sauvegarde partielle : 3535 produits.
+2026-05-07 23:22:01,615 [INFO] [OFF] Page   4 | cat=dairy                     | + 91 produits | total=  3626
+2026-05-07 23:22:17,283 [INFO] [OFF] Page   5 | cat=dairy                     | + 92 produits | total=  3718
+2026-05-07 23:22:38,208 [INFO] [OFF] Page   6 | cat=dairy                     | + 84 produits | total=  3802
+2026-05-07 23:23:07,867 [INFO] [OFF] Page   7 | cat=dairy                     | + 86 produits | total=  3888
+2026-05-07 23:23:11,136 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=8&json=1 — retry dans 5s.
+2026-05-07 23:23:20,560 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=8&json=1 — retry dans 5s.
+2026-05-07 23:23:40,433 [INFO] [OFF] Page   8 | cat=dairy                     | + 92 produits | total=  3980
+2026-05-07 23:23:48,304 [INFO] [OFF] Page   9 | cat=dairy                     | + 92 produits | total=  4072
+2026-05-07 23:23:49,846 [INFO] [OFF] 💾 Sauvegarde partielle : 4072 produits.
+2026-05-07 23:23:56,517 [INFO] [OFF] Page  10 | cat=dairy                     | + 93 produits | total=  4165
+2026-05-07 23:24:03,562 [INFO] [OFF] Page  11 | cat=dairy                     | + 88 produits | total=  4253
+2026-05-07 23:24:10,584 [INFO] [OFF] Page  12 | cat=dairy                     | + 90 produits | total=  4343
+2026-05-07 23:24:12,686 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=13&json=1 — retry dans 5s.
+2026-05-07 23:24:18,812 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=13&json=1 — retry dans 5s.
+2026-05-07 23:24:24,881 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=13&json=1 — retry dans 5s.
+2026-05-07 23:24:36,031 [INFO] [OFF] Page  13 | cat=dairy                     | + 93 produits | total=  4436
+2026-05-07 23:24:43,104 [INFO] [OFF] Page  14 | cat=dairy                     | + 89 produits | total=  4525
+2026-05-07 23:24:44,481 [INFO] [OFF] 💾 Sauvegarde partielle : 4525 produits.
+2026-05-07 23:24:52,446 [INFO] [OFF] Page  15 | cat=dairy                     | + 93 produits | total=  4618
+2026-05-07 23:24:54,370 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=dairy&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=16&json=1 — retry dans 5s.
+2026-05-07 23:25:05,731 [INFO] [OFF] Page  16 | cat=dairy                     | + 87 produits | total=  4705
+2026-05-07 23:25:12,085 [INFO] [OFF] Page  17 | cat=dairy                     | + 90 produits | total=  4795
+2026-05-07 23:25:19,128 [INFO] [OFF] Page  18 | cat=dairy                     | + 92 produits | total=  4887
+2026-05-07 23:25:27,349 [INFO] [OFF] Page  19 | cat=dairy                     | + 92 produits | total=  4979
+2026-05-07 23:25:33,306 [INFO] [OFF] Page   1 | cat=cereals                   | + 98 produits | total=  5077
+2026-05-07 23:25:34,859 [INFO] [OFF] 💾 Sauvegarde partielle : 5077 produits.
+2026-05-07 23:25:40,872 [INFO] [OFF] Page   2 | cat=cereals                   | + 97 produits | total=  5174
+2026-05-07 23:25:42,802 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=cereals&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=3&json=1 — retry dans 5s.
+2026-05-07 23:25:52,864 [INFO] [OFF] Page   3 | cat=cereals                   | + 96 produits | total=  5270
+2026-05-07 23:25:59,460 [INFO] [OFF] Page   4 | cat=cereals                   | + 96 produits | total=  5366
+2026-05-07 23:26:06,146 [INFO] [OFF] Page   5 | cat=cereals                   | + 95 produits | total=  5461
+2026-05-07 23:26:13,991 [INFO] [OFF] Page   6 | cat=cereals                   | + 97 produits | total=  5558
+2026-05-07 23:26:15,618 [INFO] [OFF] 💾 Sauvegarde partielle : 5558 produits.
+2026-05-07 23:26:22,423 [INFO] [OFF] Page   7 | cat=cereals                   | + 95 produits | total=  5653
+2026-05-07 23:26:35,145 [INFO] [OFF] Page   8 | cat=cereals                   | + 91 produits | total=  5744
+2026-05-07 23:27:07,093 [WARNING] [OFF] Timeout — retry dans 5s.
+2026-05-07 23:27:18,062 [INFO] [OFF] Page   9 | cat=cereals                   | + 96 produits | total=  5840
+2026-05-07 23:27:24,063 [INFO] [OFF] Page  10 | cat=cereals                   | + 94 produits | total=  5934
+2026-05-07 23:27:25,809 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=cereals&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=11&json=1 — retry dans 5s.
+2026-05-07 23:27:36,382 [INFO] [OFF] Page  11 | cat=cereals                   | + 96 produits | total=  6030
+2026-05-07 23:27:38,276 [INFO] [OFF] 💾 Sauvegarde partielle : 6030 produits.
+2026-05-07 23:27:40,053 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=cereals&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=12&json=1 — retry dans 5s.
+2026-05-07 23:27:51,126 [INFO] [OFF] Page  12 | cat=cereals                   | + 94 produits | total=  6124
+2026-05-07 23:27:53,262 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=cereals&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=13&json=1 — retry dans 5s.
+2026-05-07 23:28:03,571 [INFO] [OFF] Page  13 | cat=cereals                   | + 97 produits | total=  6221
+2026-05-07 23:28:11,278 [INFO] [OFF] Page  14 | cat=cereals                   | + 94 produits | total=  6315
+2026-05-07 23:28:13,946 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=cereals&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=15&json=1 — retry dans 5s.
+2026-05-07 23:28:29,688 [INFO] [OFF] Page  15 | cat=cereals                   | + 95 produits | total=  6410
+2026-05-07 23:28:31,562 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=cereals&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=16&json=1 — retry dans 5s.
+2026-05-07 23:28:38,303 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=cereals&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=16&json=1 — retry dans 5s.
+2026-05-07 23:28:44,770 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=cereals&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=16&json=1 — retry dans 5s.
+2026-05-07 23:29:03,204 [INFO] [OFF] Page  16 | cat=cereals                   | + 95 produits | total=  6505
+2026-05-07 23:29:05,474 [INFO] [OFF] 💾 Sauvegarde partielle : 6505 produits.
+2026-05-07 23:29:12,280 [INFO] [OFF] Page  17 | cat=cereals                   | + 97 produits | total=  6602
+2026-05-07 23:29:19,550 [INFO] [OFF] Page  18 | cat=cereals                   | + 97 produits | total=  6699
+2026-05-07 23:29:21,315 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=cereals&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=19&json=1 — retry dans 5s.
+2026-05-07 23:29:32,487 [INFO] [OFF] Page  19 | cat=cereals                   | + 98 produits | total=  6797
+2026-05-07 23:29:38,805 [INFO] [OFF] Page   1 | cat=meats                     | + 99 produits | total=  6896
+2026-05-07 23:29:44,652 [INFO] [OFF] Page   2 | cat=meats                     | + 99 produits | total=  6995
+2026-05-07 23:29:46,621 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=3&json=1 — retry dans 5s.
+2026-05-07 23:29:52,939 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=3&json=1 — retry dans 5s.
+2026-05-07 23:30:03,128 [INFO] [OFF] Page   3 | cat=meats                     | + 96 produits | total=  7091
+2026-05-07 23:30:05,267 [INFO] [OFF] 💾 Sauvegarde partielle : 7091 produits.
+2026-05-07 23:30:06,492 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=4&json=1 — retry dans 5s.
+2026-05-07 23:30:16,610 [INFO] [OFF] Page   4 | cat=meats                     | + 98 produits | total=  7189
+2026-05-07 23:30:22,154 [INFO] [OFF] Page   5 | cat=meats                     | + 97 produits | total=  7286
+2026-05-07 23:30:23,581 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=6&json=1 — retry dans 5s.
+2026-05-07 23:30:29,290 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=6&json=1 — retry dans 5s.
+2026-05-07 23:30:40,185 [INFO] [OFF] Page   6 | cat=meats                     | + 97 produits | total=  7383
+2026-05-07 23:30:46,893 [INFO] [OFF] Page   7 | cat=meats                     | + 96 produits | total=  7479
+2026-05-07 23:30:48,170 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=8&json=1 — retry dans 5s.
+2026-05-07 23:30:58,338 [INFO] [OFF] Page   8 | cat=meats                     | + 99 produits | total=  7578
+2026-05-07 23:30:59,153 [INFO] [OFF] 💾 Sauvegarde partielle : 7578 produits.
+2026-05-07 23:31:00,301 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=9&json=1 — retry dans 5s.
+2026-05-07 23:31:10,486 [INFO] [OFF] Page   9 | cat=meats                     | + 95 produits | total=  7673
+2026-05-07 23:31:11,822 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=10&json=1 — retry dans 5s.
+2026-05-07 23:31:28,731 [INFO] [OFF] Page  10 | cat=meats                     | + 93 produits | total=  7766
+2026-05-07 23:31:30,141 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=11&json=1 — retry dans 5s.
+2026-05-07 23:31:40,196 [INFO] [OFF] Page  11 | cat=meats                     | + 99 produits | total=  7865
+2026-05-07 23:31:46,033 [INFO] [OFF] Page  12 | cat=meats                     | + 95 produits | total=  7960
+2026-05-07 23:31:51,952 [INFO] [OFF] Page  13 | cat=meats                     | + 92 produits | total=  8052
+2026-05-07 23:31:52,771 [INFO] [OFF] 💾 Sauvegarde partielle : 8052 produits.
+2026-05-07 23:31:54,096 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=meats&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=14&json=1 — retry dans 5s.
+2026-05-07 23:32:04,518 [INFO] [OFF] Page  14 | cat=meats                     | + 89 produits | total=  8141
+2026-05-07 23:32:10,748 [INFO] [OFF] Page  15 | cat=meats                     | + 96 produits | total=  8237
+2026-05-07 23:32:16,956 [INFO] [OFF] Page  16 | cat=meats                     | + 92 produits | total=  8329
+2026-05-07 23:32:23,211 [INFO] [OFF] Page  17 | cat=meats                     | + 95 produits | total=  8424
+2026-05-07 23:32:28,813 [INFO] [OFF] Page  18 | cat=meats                     | + 96 produits | total=  8520
+2026-05-07 23:32:29,607 [INFO] [OFF] 💾 Sauvegarde partielle : 8520 produits.
+2026-05-07 23:32:36,017 [INFO] [OFF] Page  19 | cat=meats                     | + 98 produits | total=  8618
+2026-05-07 23:32:37,316 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=1&json=1 — retry dans 5s.
+2026-05-07 23:32:46,428 [INFO] [OFF] Page   1 | cat=fruits                    | + 88 produits | total=  8706
+2026-05-07 23:32:47,762 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=2&json=1 — retry dans 5s.
+2026-05-07 23:32:58,012 [INFO] [OFF] Page   2 | cat=fruits                    | + 89 produits | total=  8795
+2026-05-07 23:33:02,628 [INFO] [OFF] Page   3 | cat=fruits                    | + 82 produits | total=  8877
+2026-05-07 23:33:08,048 [INFO] [OFF] Page   4 | cat=fruits                    | + 83 produits | total=  8960
+2026-05-07 23:33:12,957 [INFO] [OFF] Page   5 | cat=fruits                    | + 73 produits | total=  9033
+2026-05-07 23:33:13,923 [INFO] [OFF] 💾 Sauvegarde partielle : 9033 produits.
+2026-05-07 23:33:19,002 [INFO] [OFF] Page   6 | cat=fruits                    | + 80 produits | total=  9113
+2026-05-07 23:33:24,404 [INFO] [OFF] Page   7 | cat=fruits                    | + 82 produits | total=  9195
+2026-05-07 23:33:25,761 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=8&json=1 — retry dans 5s.
+2026-05-07 23:33:31,766 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=8&json=1 — retry dans 5s.
+2026-05-07 23:33:37,435 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=8&json=1 — retry dans 5s.
+2026-05-07 23:33:47,886 [INFO] [OFF] Page   8 | cat=fruits                    | + 74 produits | total=  9269
+2026-05-07 23:33:49,212 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=9&json=1 — retry dans 5s.
+2026-05-07 23:33:58,828 [INFO] [OFF] Page   9 | cat=fruits                    | + 80 produits | total=  9349
+2026-05-07 23:34:00,153 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=10&json=1 — retry dans 5s.
+2026-05-07 23:34:10,807 [INFO] [OFF] Page  10 | cat=fruits                    | + 81 produits | total=  9430
+2026-05-07 23:34:16,548 [INFO] [OFF] Page  11 | cat=fruits                    | + 73 produits | total=  9503
+2026-05-07 23:34:17,464 [INFO] [OFF] 💾 Sauvegarde partielle : 9503 produits.
+2026-05-07 23:34:18,694 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=12&json=1 — retry dans 5s.
+2026-05-07 23:34:24,527 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=12&json=1 — retry dans 5s.
+2026-05-07 23:34:33,958 [INFO] [OFF] Page  12 | cat=fruits                    | + 77 produits | total=  9580
+2026-05-07 23:34:35,380 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=13&json=1 — retry dans 5s.
+2026-05-07 23:34:45,232 [INFO] [OFF] Page  13 | cat=fruits                    | + 72 produits | total=  9652
+2026-05-07 23:34:50,668 [INFO] [OFF] Page  14 | cat=fruits                    | + 64 produits | total=  9716
+2026-05-07 23:34:55,774 [INFO] [OFF] Page  15 | cat=fruits                    | + 73 produits | total=  9789
+2026-05-07 23:35:00,992 [INFO] [OFF] Page  16 | cat=fruits                    | + 61 produits | total=  9850
+2026-05-07 23:35:02,525 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=17&json=1 — retry dans 5s.
+2026-05-07 23:35:08,358 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=17&json=1 — retry dans 5s.
+2026-05-07 23:35:14,098 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=17&json=1 — retry dans 5s.
+2026-05-07 23:35:23,510 [INFO] [OFF] Page  17 | cat=fruits                    | + 72 produits | total=  9922
+2026-05-07 23:35:28,540 [INFO] [OFF] Page  18 | cat=fruits                    | + 59 produits | total=  9981
+2026-05-07 23:35:29,960 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=19&json=1 — retry dans 5s.
+2026-05-07 23:35:35,798 [WARNING] [OFF] Erreur réseau : 503 Server Error: Service Temporarily Unavailable for url: https://world.openfoodfacts.org/cgi/search.pl?action=process&tagtype_0=categories&tag_contains_0=contains&tag_0=fruits&fields=product_name%2Ccategories_tags%2Cnutriments%2Cnutriscore_grade%2Cnova_group%2Cadditives_tags%2Cingredients_text%2Clabels_tags&page_size=100&page=19&json=1 — retry dans 5s.
+2026-05-07 23:35:46,470 [INFO] [OFF] Page  19 | cat=fruits                    | + 81 produits | total= 10062
+2026-05-07 23:35:47,358 [INFO] [OFF] 💾 Sauvegarde partielle : 10062 produits.
+2026-05-07 23:35:48,734 [INFO] [OFF] ✅ Collecte terminée : 10000 produits.
+2026-05-07 23:35:48,738 [INFO]       → 10000 produits collectés
+2026-05-07 23:35:48,738 [INFO] 
+[2/7] Collecte USDA FoodData Central...
+2026-05-07 23:35:51,432 [INFO] [USDA] Page   1 | query=candy                | +200 aliments | total=   200
+2026-05-07 23:35:54,023 [INFO] [USDA] Page   2 | query=candy                | +200 aliments | total=   400
+2026-05-07 23:35:56,516 [INFO] [USDA] Page   3 | query=candy                | +200 aliments | total=   600
+2026-05-07 23:35:59,255 [INFO] [USDA] Page   4 | query=candy                | +200 aliments | total=   800
+2026-05-07 23:36:01,820 [INFO] [USDA] Page   5 | query=candy                | +200 aliments | total=  1000
+2026-05-07 23:36:04,703 [INFO] [USDA] Page   6 | query=candy                | +200 aliments | total=  1200
+2026-05-07 23:36:07,003 [INFO] [USDA] Page   7 | query=candy                | +200 aliments | total=  1400
+2026-05-07 23:36:09,304 [INFO] [USDA] Page   8 | query=candy                | +200 aliments | total=  1600
+2026-05-07 23:36:12,168 [INFO] [USDA] Page   1 | query=soda                 | +200 aliments | total=  1800
+2026-05-07 23:36:14,523 [INFO] [USDA] Page   2 | query=soda                 | +200 aliments | total=  2000
+2026-05-07 23:36:17,174 [INFO] [USDA] Page   3 | query=soda                 | +200 aliments | total=  2200
+2026-05-07 23:36:19,236 [INFO] [USDA] Page   4 | query=soda                 | +200 aliments | total=  2400
+2026-05-07 23:36:21,481 [INFO] [USDA] Page   5 | query=soda                 | +200 aliments | total=  2600
+2026-05-07 23:36:24,266 [INFO] [USDA] Page   6 | query=soda                 | +200 aliments | total=  2800
+2026-05-07 23:36:26,501 [INFO] [USDA] Page   7 | query=soda                 | +200 aliments | total=  3000
+2026-05-07 23:36:29,566 [INFO] [USDA] Page   8 | query=soda                 | +200 aliments | total=  3200
+2026-05-07 23:36:32,300 [INFO] [USDA] Page   1 | query=cake                 | +200 aliments | total=  3400
+2026-05-07 23:36:36,743 [INFO] [USDA] Page   2 | query=cake                 | +200 aliments | total=  3600
+2026-05-07 23:36:40,034 [INFO] [USDA] Page   3 | query=cake                 | +200 aliments | total=  3800
+2026-05-07 23:36:42,617 [INFO] [USDA] Page   4 | query=cake                 | +200 aliments | total=  4000
+2026-05-07 23:36:45,952 [INFO] [USDA] Page   5 | query=cake                 | +200 aliments | total=  4200
+2026-05-07 23:36:48,406 [INFO] [USDA] Page   6 | query=cake                 | +200 aliments | total=  4400
+2026-05-07 23:36:51,203 [INFO] [USDA] Page   7 | query=cake                 | +200 aliments | total=  4600
+2026-05-07 23:36:54,577 [INFO] [USDA] Page   8 | query=cake                 | +200 aliments | total=  4800
+2026-05-07 23:36:57,466 [INFO] [USDA] Page   1 | query=cookie               | +200 aliments | total=  5000
+2026-05-07 23:37:01,018 [INFO] [USDA] Page   2 | query=cookie               | +200 aliments | total=  5200
+2026-05-07 23:37:03,779 [INFO] [USDA] Page   3 | query=cookie               | +200 aliments | total=  5400
+2026-05-07 23:37:06,382 [INFO] [USDA] Page   4 | query=cookie               | +200 aliments | total=  5600
+2026-05-07 23:37:10,235 [INFO] [USDA] Page   5 | query=cookie               | +200 aliments | total=  5800
+2026-05-07 23:37:12,997 [INFO] [USDA] Page   6 | query=cookie               | +200 aliments | total=  6000
+2026-05-07 23:37:15,953 [INFO] [USDA] ✅ Collecte terminée : 6000 aliments.
+2026-05-07 23:37:15,957 [INFO]       → 6000 aliments collectés
+2026-05-07 23:37:15,957 [INFO] 
+[3/7] Transformation JSON → DataFrame...
+2026-05-07 23:37:16,233 [INFO]       → OFF  : 10000 lignes
+2026-05-07 23:37:16,234 [INFO]       → USDA : 6000 lignes
+2026-05-07 23:37:16,234 [INFO] 
+[4/7] Fusion des deux sources...
+2026-05-07 23:37:16,257 [INFO]       → 16000 lignes après fusion
+2026-05-07 23:37:16,258 [INFO] 
+[5/7] Feature engineering (features diabète + variable cible)...
+2026-05-07 23:37:16,378 [INFO]       → 21 colonnes après feature engineering
+2026-05-07 23:37:16,378 [INFO] 
+[6/7] Nettoyage du dataset...
+2026-05-07 23:37:16,454 [INFO] [CLEAN] 16000 → 11970 lignes après nettoyage.
+2026-05-07 23:37:16,457 [INFO] 
+[7/7] Sauvegarde et rapport...
+2026-05-07 23:37:16,597 [INFO] 
+═══════════════════════════════════════════════════════
+2026-05-07 23:37:16,597 [INFO]   RAPPORT DE VALIDATION DU DATASET
+2026-05-07 23:37:16,597 [INFO] ═══════════════════════════════════════════════════════
+2026-05-07 23:37:16,598 [INFO]   Fichier    : C:\Users\WISSAL\Desktop\projet-ml-nutrition\data\dataset.csv
+2026-05-07 23:37:16,598 [INFO]   Lignes     : 11970
+2026-05-07 23:37:16,598 [INFO]   Colonnes   : 21
+2026-05-07 23:37:16,598 [INFO]   Features   : 18
+2026-05-07 23:37:16,599 [INFO] 
+2026-05-07 23:37:16,599 [INFO]   Distribution variable cible (diabetic_risk) :
+2026-05-07 23:37:16,599 [INFO]     Classe 0 (non risque) :   7207 lignes (60.2%)
+2026-05-07 23:37:16,599 [INFO]     Classe 1 (à risque)   :   4763 lignes (39.8%)
+2026-05-07 23:37:16,600 [INFO] 
+2026-05-07 23:37:16,600 [INFO]   Vérification contraintes PDF :
+2026-05-07 23:37:16,600 [INFO]     Taille ≥ 10 000        : ✅ (11970 lignes)
+2026-05-07 23:37:16,600 [INFO]     Features ≥ 8           : ✅ (18 features)
+2026-05-07 23:37:16,601 [INFO]     Classe minoritaire 5-25%: ❌ (39.8%)
+2026-05-07 23:37:16,601 [INFO]     Classification supervisée: ✅ Binaire (diabetic_risk)
+2026-05-07 23:37:16,601 [INFO]     Variables mixtes       : ✅ Numériques + Catégorielles
+2026-05-07 23:37:16,601 [INFO] ═══════════════════════════════════════════════════════
+2026-05-07 23:37:16,601 [INFO] 
+✅ Pipeline terminé avec succès !
+2026-05-07 23:37:16,602 [INFO]    Fin : 2026-05-07 23:37:16
+2026-05-07 23:37:16,602 [INFO]    Dataset : C:\Users\WISSAL\Desktop\projet-ml-nutrition\data\dataset.csv
+2026-05-07 23:37:16,602 [INFO]    Sample  : C:\Users\WISSAL\Desktop\projet-ml-nutrition\data\sample.csv

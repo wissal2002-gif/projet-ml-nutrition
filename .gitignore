@@ -1,0 +1,14 @@
+# Données brutes (trop lourdes pour Git)
+data/raw/
+data/dataset.csv
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# VS Code
+.vscode/

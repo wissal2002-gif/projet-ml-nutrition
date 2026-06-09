@@ -13,15 +13,12 @@ import requests
 import pandas as pd
 import json
 import io
+import os
 
 # ─────────────────────────────────────────────
 # CONFIGURATION
 # ─────────────────────────────────────────────
-# Remplace :
-API_URL = "http://api:8000"  # Docker network
-
-# Par :
-API_URL = "http://localhost:8000"  # Local dev
+API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 st.set_page_config(
     page_title="🍎 Risque Diabétique Alimentaire",

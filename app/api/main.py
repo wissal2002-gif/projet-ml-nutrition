@@ -28,10 +28,16 @@ from fastapi import FastAPI, HTTPException, UploadFile, File, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
-from schemas import (
-    FoodInput, PredictionResponse, BatchPredictionResponse,
-    ModelInfo, HealthResponse
-)
+try:
+    from .schemas import (
+        FoodInput, PredictionResponse, BatchPredictionResponse,
+        ModelInfo, HealthResponse
+    )
+except ImportError:
+    from schemas import (
+        FoodInput, PredictionResponse, BatchPredictionResponse,
+        ModelInfo, HealthResponse
+    )
 
 # ─────────────────────────────────────────────
 # CONFIGURATION LOGGING
@@ -45,7 +51,10 @@ log = logging.getLogger(__name__)
 # ─────────────────────────────────────────────
 # CHARGEMENT DU MODÈLE (une seule fois au démarrage)
 # ─────────────────────────────────────────────
-MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "final_model.joblib"
+_FILE_PATH = Path(__file__).resolve()
+MODEL_PATH = _FILE_PATH.parents[2] / "models" / "final_model.joblib"
+if not MODEL_PATH.exists():
+    MODEL_PATH = _FILE_PATH.parents[1] / "models" / "final_model.joblib"
 
 model_info_data: dict = {}
 model = None

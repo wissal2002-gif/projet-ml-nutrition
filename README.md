@@ -68,21 +68,21 @@ streamlit run app/ui/streamlit_app.py
 
 ### Option B — Avec Docker
 
-**Prérequis :** Docker Desktop installé
+**Prérequis :** Docker Desktop installé et démarré
 
 ```bash
 # Construire et lancer les deux services
-docker-compose up --build
+docker compose up --build
 
 # Accéder à l'application
 # API  → http://localhost:8000/docs
 # UI   → http://localhost:8501
+
+# Arrêter l'application
+docker compose down
 ```
 
-**Arrêter l'application**
-```bash
-docker-compose down
-```
+Le lancement Docker a été validé avec succès sur ce projet : les services `api` et `ui` démarrent ensemble, et l'API passe le healthcheck.
 
 ---
 

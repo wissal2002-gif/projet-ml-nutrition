@@ -108,7 +108,7 @@ pip install -r requirements_ui.txt
 **3. Collecter les données et entraîner le modèle**
 Dans le terminal 1 (environnement `.venv-api` activé), créez une clé gratuite USDA FoodData Central, définissez-la pour le terminal courant, puis lancez la reconstruction complète :
 ```powershell
-$env:USDA_API_KEY = "<YOUR_USDA_KEY>"
+$env:USDA_API_KEY = Read-Host "Saisissez votre clé USDA"
 python download_data.py
 ```
 Ne placez pas votre clé dans le code ni dans Git. Le script sauvegarde les réponses brutes dans `data/raw/`, produit `data/dataset.csv` et un `data/sample.csv` valide pour l'API, puis génère le rapport, le jeu audité et le modèle dans `reports/`. Open Food Facts ne requiert pas de clé.

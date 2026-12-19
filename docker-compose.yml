@@ -4,11 +4,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.api
-    container_name: diabetalert_api
     ports:
-      - "8000:8000"
-    volumes:
-      - ./models:/app/models:ro
+      - "${API_PORT:-8000}:8000"
     environment:
       - PYTHONUNBUFFERED=1
     healthcheck:
@@ -23,9 +20,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.ui
-    container_name: diabetalert_ui
     ports:
-      - "8501:8501"
+      - "${UI_PORT:-8501}:8501"
     depends_on:
       api:
         condition: service_healthy
@@ -33,7 +29,3 @@ services:
       - PYTHONUNBUFFERED=1
       - API_URL=http://api:8000
     restart: unless-stopped
-
-networks:
-  default:
-    name: diabetalert_network

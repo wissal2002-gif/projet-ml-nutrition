@@ -21,6 +21,7 @@ Version : 2.0
 import time
 import json
 import logging
+import os
 import requests
 import pandas as pd
 from pathlib import Path
@@ -29,9 +30,6 @@ from datetime import datetime
 # ═══════════════════════════════════════════════════════════════
 # CONFIGURATION
 # ═══════════════════════════════════════════════════════════════
-
-# Clé API USDA FoodData Central (gratuite sur https://fdc.nal.usda.gov)
-USDA_API_KEY = "9aHi9VOGCJ3ucksWUGcrTlvFDfYWkwEuav5dk4gi"
 
 # Objectifs de collecte
 TARGET_OFF  = 10_000   # lignes depuis Open Food Facts
@@ -64,7 +62,7 @@ ADA_FIBER_HIGH    = 5.0    # g/100g — fibres protectrices
 ADA_FIBER_MOD     = 3.0    # g/100g — fibres modérées
 ADA_PROTEIN_HIGH  = 15.0   # g/100g — protéines protectrices
 ADA_ENERGY_HIGH   = 400.0  # kcal/100g — densité calorique élevée
-RISK_THRESHOLD    = 5      # score >= 5 → diabetic_risk = 1
+RISK_THRESHOLD    = 8      # score >= 8 → diabetic_risk = 1
 
 # ═══════════════════════════════════════════════════════════════
 # LOGGING
@@ -263,6 +261,14 @@ def collect_usda(target: int = TARGET_USDA) -> list:
     else:
         foods = []
 
+    api_key = os.environ.get("USDA_API_KEY")
+    if not api_key:
+        raise RuntimeError(
+            "USDA_API_KEY is required to download USDA data. "
+            "Create a free key at https://fdc.nal.usda.gov/ and set it "
+            "as an environment variable."
+        )
+
     # Requêtes couvrant aliments sains ET à risque (diversité)
     queries = [
         # Aliments à risque diabétique (sucres/glucides élevés)
@@ -283,7 +289,7 @@ def collect_usda(target: int = TARGET_USDA) -> list:
         query = queries[q_index % len(queries)]
 
         params = {
-            "api_key":    USDA_API_KEY,
+            "api_key":    api_key,
             "query":      query,
             "dataType":   ["Branded", "SR Legacy", "Foundation"],
             "pageSize":   200,
@@ -443,7 +449,7 @@ def transform_usda(foods: list) -> pd.DataFrame:
         1004: "fat_g",
         1258: "saturated_fat_g",
         1003: "proteins_g",
-        1093: "salt_g",
+        1093: "sodium_mg",
         1079: "fiber_g",
     }
 
@@ -466,7 +472,11 @@ def transform_usda(foods: list) -> pd.DataFrame:
             "fat_g":            nutrients.get("fat_g",           None),
             "saturated_fat_g":  nutrients.get("saturated_fat_g", None),
             "proteins_g":       nutrients.get("proteins_g",      None),
-            "salt_g":           nutrients.get("salt_g",          None),
+            "salt_g":           (
+                                    float(nutrients["sodium_mg"]) * 2.5 / 1000
+                                    if nutrients.get("sodium_mg") is not None
+                                    else None
+                                ),
             "fiber_g":          nutrients.get("fiber_g",         None),
             # USDA ne fournit pas ces champs
             "nutriscore_grade": "unknown",
@@ -562,7 +572,7 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     score -= (df["proteins_g"].fillna(0) > ADA_PROTEIN_HIGH).astype(int) * 1
 
     # ── Variable cible binaire ─────────────────────────────────────
-    # score >= RISK_THRESHOLD (5) → diabetic_risk = 1 (à risque)
+    # score >= RISK_THRESHOLD (8) → diabetic_risk = 1 (à risque)
     df["diabetic_risk"] = (score >= RISK_THRESHOLD).astype(int)
 
     return df
@@ -634,7 +644,32 @@ def save_and_report(df: pd.DataFrame) -> None:
     sample_path  = DATA_DIR / "sample.csv"
 
     df.to_csv(dataset_path, index=False, encoding="utf-8")
-    df.sample(min(100, len(df)), random_state=42).to_csv(
+    api_features = [
+        "fat_g",
+        "saturated_fat_g",
+        "salt_g",
+        "additives_count",
+        "is_organic",
+        "category",
+    ]
+    api_sample = df.loc[:, api_features].copy()
+    numeric_ranges = {
+        "fat_g": (0, 100),
+        "saturated_fat_g": (0, 100),
+        "salt_g": (0, 50),
+        "additives_count": (0, 50),
+        "is_organic": (0, 1),
+    }
+    valid_rows = api_sample.notna().all(axis=1)
+    for column, (minimum, maximum) in numeric_ranges.items():
+        api_sample[column] = pd.to_numeric(api_sample[column], errors="coerce")
+        valid_rows &= api_sample[column].between(minimum, maximum)
+    valid_rows &= api_sample["is_organic"].isin([0, 1])
+    valid_rows &= api_sample["category"].astype(str).str.strip().ne("")
+    api_sample = api_sample.loc[valid_rows]
+    if api_sample.empty:
+        raise ValueError("No rows satisfy the API input schema for data/sample.csv")
+    api_sample.sample(min(100, len(api_sample)), random_state=42).to_csv(
         sample_path, index=False, encoding="utf-8"
     )
 

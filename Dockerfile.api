@@ -6,9 +6,9 @@ WORKDIR /app
 COPY requirements_api.txt .
 RUN pip install --no-cache-dir -r requirements_api.txt
 
-# Copier le code et le modèle
+# Copier le code et le modèle expérimental validé
 COPY app/api/ ./api/
-COPY models/final_model.joblib ./models/final_model.joblib
+COPY reports/reduced_feature_model.joblib ./reports/reduced_feature_model.joblib
 
 EXPOSE 8000
 

@@ -1,94 +1,73 @@
-"""
-main.py
-=======
-API REST FastAPI pour la prédiction du risque diabétique d'un aliment.
-
-Endpoints :
-    GET  /           → Page d'accueil
-    GET  /health     → Vérification opérationnelle
-    GET  /model/info → Métadonnées du modèle
-    POST /predict    → Prédiction unitaire
-    POST /predict/batch → Prédiction par lot (CSV)
-
-Auteur  : Wissal & Imane
-Date    : 2025-2026
-Version : 1.0
-"""
+"""FastAPI service for the experimental reduced-feature classifier."""
 
 import io
 import logging
+from pathlib import Path
+
+import joblib
+import numpy as np
 import numpy as np
 import pandas as pd
-import joblib
-from datetime import datetime
-from pathlib import Path
-from typing import Any
-
-from fastapi import FastAPI, HTTPException, UploadFile, File, status
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import StreamingResponse
 
-from schemas import (
-    FoodInput, PredictionResponse, BatchPredictionResponse,
-    ModelInfo, HealthResponse
-)
+try:
+    from .schemas import FoodInput, HealthResponse, ModelInfo, PredictionResponse
+except ImportError:
+    from schemas import FoodInput, HealthResponse, ModelInfo, PredictionResponse
 
-# ─────────────────────────────────────────────
-# CONFIGURATION LOGGING
-# ─────────────────────────────────────────────
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s"
+    format="%(asctime)s [%(levelname)s] %(message)s",
 )
 log = logging.getLogger(__name__)
 
-# ─────────────────────────────────────────────
-# CHARGEMENT DU MODÈLE (une seule fois au démarrage)
-# ─────────────────────────────────────────────
-MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "final_model.joblib"
-
-model_info_data: dict = {}
+_FILE_PATH = Path(__file__).resolve()
+_MODEL_CANDIDATES = (
+    _FILE_PATH.parents[2] / "reports" / "reduced_feature_model.joblib",
+    _FILE_PATH.parents[1] / "reports" / "reduced_feature_model.joblib",
+)
+MODEL_PATH = next(
+    (candidate for candidate in _MODEL_CANDIDATES if candidate.is_file()),
+    _MODEL_CANDIDATES[0],
+)
+model_data: dict = {}
 model = None
 threshold = 0.5
-
-try:
-    model_info_data = joblib.load(MODEL_PATH)
-    model     = model_info_data["model"]
-    threshold = model_info_data.get("threshold", 0.5)
-    log.info(f"✅ Modèle chargé depuis {MODEL_PATH}")
-    log.info(f"   Seuil de décision : {threshold:.2f}")
-except Exception as e:
-    log.error(f"❌ Impossible de charger le modèle : {e}")
-
-# ─────────────────────────────────────────────
-# FEATURES ATTENDUES PAR LE MODÈLE
-# ─────────────────────────────────────────────
 FEATURES = [
-    'energy_kcal', 'carbohydrates_g', 'sugars_g', 'fat_g',
-    'saturated_fat_g', 'proteins_g', 'salt_g', 'fiber_g',
-    'glycemic_load', 'sugar_fiber_ratio', 'additives_count',
-    'carb_protein_ratio', 'nova_group', 'nutriscore_numeric',
-    'sugar_category'
+    "fat_g",
+    "saturated_fat_g",
+    "salt_g",
+    "additives_count",
+    "is_organic",
+    "category",
 ]
-
-SUGAR_CATEGORY_MAP = {'faible': 0, 'modere': 1, 'eleve': 2, 'tres_eleve': 3}
-
-# ─────────────────────────────────────────────
-# APPLICATION FASTAPI
-# ─────────────────────────────────────────────
-app = FastAPI(
-    title="🍎 API Risque Diabétique Alimentaire",
-    description=(
-        "API de prédiction du risque glycémique d'un aliment pour les personnes diabétiques. "
-        "Basée sur un modèle Random Forest entraîné sur 11 970 aliments (OFF + USDA). "
-        "Seuil de décision optimisé selon la matrice de coût ADA."
-    ),
-    version="1.0.0",
-    docs_url="/docs",
-    redoc_url="/redoc"
+TARGET_NOTE = (
+    "La classe indique si le modèle associe ces caractéristiques à l'étiquette créée "
+    "par la règle nutritionnelle. Le score n'est ni une mesure de glycémie ni une "
+    "estimation du risque de diabète."
 )
 
-# CORS — permet à Streamlit de communiquer avec FastAPI
+try:
+    model_data = joblib.load(MODEL_PATH)
+    model = model_data["pipeline"]
+    threshold = float(model_data["threshold"])
+    FEATURES = list(model_data["features"])
+    log.info("Experimental model loaded from %s", MODEL_PATH)
+except Exception:
+    log.exception("Unable to load experimental model from %s", MODEL_PATH)
+
+app = FastAPI(
+    title="DiabetAlert — classification d'un risque glycémique synthétique",
+    description=(
+        "Prototype expérimental utilisant des variables sans fuite directe de la règle. "
+        "La cible reste synthétique: les résultats ne sont pas médicaux."
+    ),
+    version="2.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -96,220 +75,161 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ─────────────────────────────────────────────
-# FONCTIONS UTILITAIRES
-# ─────────────────────────────────────────────
-
-def engineer_features(data: dict) -> np.ndarray:
-    """
-    Calcule les features dérivées si non fournies
-    et retourne le vecteur de features prêt pour le modèle.
-    """
-    sugars    = data.get("sugars_g", 0)
-    carbs     = data.get("carbohydrates_g", 0)
-    fiber     = data.get("fiber_g", 0)
-    proteins  = data.get("proteins_g", 0)
-
-    # Features dérivées
-    glycemic_load    = data.get("glycemic_load")    or (sugars * carbs / 100)
-    sugar_fiber_ratio = data.get("sugar_fiber_ratio") or (sugars / (fiber + 1))
-    carb_protein_ratio = data.get("carb_protein_ratio") or (carbs / (proteins + 1))
-
-    # sugar_category
-    if data.get("sugar_category"):
-        sc = SUGAR_CATEGORY_MAP.get(data["sugar_category"], 1)
-    else:
-        if sugars <= 5:    sc = 0
-        elif sugars <= 10: sc = 1
-        elif sugars <= 22: sc = 2
-        else:              sc = 3
-
-    row = [
-        data.get("energy_kcal", 0),
-        carbs,
-        sugars,
-        data.get("fat_g", 0),
-        data.get("saturated_fat_g", 0),
-        proteins,
-        data.get("salt_g", 0),
-        fiber,
-        glycemic_load,
-        sugar_fiber_ratio,
-        data.get("additives_count", 0),
-        carb_protein_ratio,
-        data.get("nova_group", 2),
-        data.get("nutriscore_numeric", 3),
-        sc
-    ]
-    return np.array(row).reshape(1, -1)
+NUMERIC_FEATURES = [
+    "fat_g",
+    "saturated_fat_g",
+    "salt_g",
+    "additives_count",
+    "is_organic",
+]
+NUMERIC_RANGES = {
+    "fat_g": (0, 100),
+    "saturated_fat_g": (0, 100),
+    "salt_g": (0, 50),
+    "additives_count": (0, 50),
+    "is_organic": (0, 1),
+}
 
 
-def get_confidence(proba: float, thresh: float) -> str:
-    """Retourne le niveau de confiance de la prédiction."""
-    distance = abs(proba - thresh)
-    if distance > 0.3:   return "high"
-    elif distance > 0.1: return "medium"
-    else:                return "low"
+def predict_rows(rows: pd.DataFrame) -> tuple[list[int], list[float]]:
+    """Predict the synthetic target for rows containing the model inputs."""
+    if model is None:
+        raise HTTPException(status_code=503, detail="Modèle expérimental non disponible")
 
+    missing = set(FEATURES).difference(rows.columns)
+    if missing:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Colonnes manquantes : {', '.join(sorted(missing))}",
+        )
 
-def get_risk_level(proba: float) -> str:
-    """Retourne le niveau de risque détaillé."""
-    if proba < 0.2:   return "Très faible"
-    elif proba < 0.4: return "Faible"
-    elif proba < 0.6: return "Modéré"
-    elif proba < 0.8: return "Élevé"
-    else:             return "Très élevé"
+    model_input = rows.loc[:, FEATURES].copy()
+    for column in NUMERIC_FEATURES:
+        converted = pd.to_numeric(model_input[column], errors="coerce")
+        invalid = model_input[column].notna() & converted.isna()
+        if invalid.any():
+            raise HTTPException(
+                status_code=400,
+                detail=f"Valeurs numériques invalides dans la colonne {column}",
+            )
+        finite_values = converted.dropna().to_numpy(dtype=float)
+        if not np.isfinite(finite_values).all():
+            raise HTTPException(
+                status_code=400,
+                detail=f"Valeurs non finies dans la colonne {column}",
+            )
+        lower, upper = NUMERIC_RANGES[column]
+        if not converted.dropna().between(lower, upper).all():
+            raise HTTPException(
+                status_code=400,
+                detail=f"Valeurs hors limites dans la colonne {column}",
+            )
+        model_input[column] = converted
 
+    organic_values = model_input["is_organic"].dropna()
+    if not organic_values.isin([0, 1]).all():
+        raise HTTPException(status_code=400, detail="is_organic doit valoir 0 ou 1")
 
-# ─────────────────────────────────────────────
-# ENDPOINTS
-# ─────────────────────────────────────────────
+    try:
+        probabilities = model.predict_proba(model_input)[:, 1]
+    except (TypeError, ValueError) as exc:
+        log.warning("Invalid model input: %s", exc)
+        raise HTTPException(status_code=400, detail="Entrées invalides pour le modèle") from exc
+
+    predictions = (probabilities >= threshold).astype(int).tolist()
+    return predictions, [round(float(value), 4) for value in probabilities]
+
 
 @app.get("/", tags=["Info"])
 async def root() -> dict:
-    """Page d'accueil avec informations sur l'API."""
     return {
-        "message": "🍎 API Prédiction Risque Diabétique Alimentaire",
-        "version": "1.0.0",
-        "description": "Prédit si un aliment est à risque pour les personnes diabétiques",
+        "message": "DiabetAlert — prototype expérimental",
+        "description": TARGET_NOTE,
         "docs": "/docs",
         "health": "/health",
-        "endpoints": {
-            "GET  /health":        "Vérification opérationnelle",
-            "GET  /model/info":    "Métadonnées du modèle",
-            "POST /predict":       "Prédiction unitaire",
-            "POST /predict/batch": "Prédiction par lot (CSV)"
-        }
+        "model_info": "/model/info",
     }
 
 
 @app.get("/health", response_model=HealthResponse, tags=["Info"])
 async def health_check() -> HealthResponse:
-    """Vérifie que l'API et le modèle sont opérationnels."""
-    model_ok = model is not None
-    log.info(f"Health check → model_loaded={model_ok}")
     return HealthResponse(
-        status="ok" if model_ok else "degraded",
-        model_loaded=model_ok,
-        version="1.0.0"
+        status="ok" if model is not None else "degraded",
+        model_loaded=model is not None,
+        version="2.0.0",
     )
 
 
 @app.get("/model/info", response_model=ModelInfo, tags=["Model"])
 async def get_model_info() -> ModelInfo:
-    """Retourne les métadonnées du modèle."""
-    if not model_info_data:
-        raise HTTPException(status_code=503, detail="Modèle non chargé")
+    if not model_data:
+        raise HTTPException(status_code=503, detail="Modèle expérimental non chargé")
 
-    eval_data = model_info_data.get("evaluation", {})
+    evaluation = model_data["evaluation"]
     return ModelInfo(
-        model_type="RandomForestClassifier",
-        version="1.0.0",
-        training_date="2026-05",
-        threshold=float(threshold),
-        f1_test=eval_data.get("f1_test", 0.0),
-        recall_test=eval_data.get("recall_test", 0.0),
-        precision_test=eval_data.get("precision_test", 0.0),
-        pr_auc_test=eval_data.get("pr_auc_test", 0.0),
+        model_type=model_data["model_type"],
+        version=model_data["version"],
+        training_date=model_data["training_date"],
+        threshold=threshold,
+        f1_test=float(evaluation["f1"]),
+        recall_test=float(evaluation["recall"]),
+        precision_test=float(evaluation["precision"]),
+        pr_auc_test=float(evaluation["pr_auc"]),
         n_features=len(FEATURES),
-        features=FEATURES
+        features=FEATURES,
+        target_note=TARGET_NOTE,
     )
 
 
 @app.post("/predict", response_model=PredictionResponse, tags=["Prediction"])
 async def predict(food: FoodInput) -> PredictionResponse:
-    """
-    Prédiction unitaire du risque diabétique d'un aliment.
-
-    Retourne :
-    - prediction : 0 (non risque) ou 1 (à risque)
-    - probability : probabilité d'être à risque
-    - threshold : seuil de décision utilisé
-    - confidence : high / medium / low
-    - risk_level : Très faible / Faible / Modéré / Élevé / Très élevé
-    """
-    if model is None:
-        raise HTTPException(status_code=503, detail="Modèle non disponible")
-
-    log.info(f"[PREDICT] sugars={food.sugars_g}g | carbs={food.carbohydrates_g}g | nova={food.nova_group}")
-
-    try:
-        X = engineer_features(food.model_dump())
-        proba = float(model.predict_proba(X)[0][1])
-        pred  = int(proba >= threshold)
-
-        label      = "À risque diabétique 🔴" if pred == 1 else "Non à risque ✅"
-        confidence = get_confidence(proba, threshold)
-        risk_level = get_risk_level(proba)
-
-        log.info(f"[PREDICT] → proba={proba:.3f} | pred={pred} | conf={confidence}")
-
-        return PredictionResponse(
-            prediction=pred,
-            prediction_label=label,
-            probability=round(proba, 4),
-            threshold=round(threshold, 2),
-            confidence=confidence,
-            risk_level=risk_level
-        )
-
-    except Exception as e:
-        log.error(f"[PREDICT] Erreur : {e}")
-        raise HTTPException(status_code=500, detail=f"Erreur de prédiction : {str(e)}")
+    predictions, probabilities = predict_rows(pd.DataFrame([food.model_dump()]))
+    prediction = predictions[0]
+    return PredictionResponse(
+        prediction=prediction,
+        prediction_label=(
+            "Classe synthétique 1" if prediction else "Classe synthétique 0"
+        ),
+        probability=probabilities[0],
+        threshold=round(threshold, 4),
+        target_note=TARGET_NOTE,
+    )
 
 
 @app.post("/predict/batch", tags=["Prediction"])
-async def predict_batch(file: UploadFile = File(...)):
-    """
-    Prédiction par lot depuis un fichier CSV.
-
-    Le CSV doit contenir les colonnes nutritionnelles.
-    Retourne un CSV enrichi des prédictions.
-    """
-    if model is None:
-        raise HTTPException(status_code=503, detail="Modèle non disponible")
-
-    if not file.filename.endswith(".csv"):
+async def predict_batch(file: UploadFile = File(...)) -> StreamingResponse:
+    if not file.filename or not file.filename.lower().endswith(".csv"):
         raise HTTPException(status_code=400, detail="Le fichier doit être un CSV")
-
     try:
         contents = await file.read()
-        df = pd.read_csv(io.StringIO(contents.decode("utf-8")))
-        log.info(f"[BATCH] Fichier reçu : {len(df)} lignes")
+        frame = pd.read_csv(io.BytesIO(contents), encoding="utf-8-sig")
+    except (UnicodeDecodeError, pd.errors.ParserError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="Fichier CSV invalide") from exc
 
-        predictions, probabilities, labels = [], [], []
+    if frame.empty:
+        raise HTTPException(status_code=400, detail="Le CSV ne contient aucune ligne")
 
-        for _, row in df.iterrows():
-            try:
-                X = engineer_features(row.to_dict())
-                proba = float(model.predict_proba(X)[0][1])
-                pred  = int(proba >= threshold)
-                predictions.append(pred)
-                probabilities.append(round(proba, 4))
-                labels.append("À risque" if pred == 1 else "Non risque")
-            except Exception:
-                predictions.append(-1)
-                probabilities.append(-1.0)
-                labels.append("Erreur")
+    predictions, probabilities = predict_rows(frame)
+    frame["synthetic_class"] = predictions
+    frame["class1_probability"] = probabilities
+    frame["synthetic_class_label"] = [
+        "Classe synthétique 1" if prediction else "Classe synthétique 0"
+        for prediction in predictions
+    ]
+    frame["target_note"] = TARGET_NOTE
 
-        df["diabetic_risk"]       = predictions
-        df["risk_probability"]    = probabilities
-        df["risk_label"]          = labels
-
-        # Retourner CSV enrichi
-        output = io.StringIO()
-        df.to_csv(output, index=False)
-        output.seek(0)
-
-        at_risk = sum(1 for p in predictions if p == 1)
-        log.info(f"[BATCH] Résultat : {at_risk}/{len(df)} aliments à risque")
-
-        return StreamingResponse(
-            io.BytesIO(output.getvalue().encode()),
-            media_type="text/csv",
-            headers={"Content-Disposition": f"attachment; filename=predictions_{file.filename}"}
-        )
-
-    except Exception as e:
-        log.error(f"[BATCH] Erreur : {e}")
-        raise HTTPException(status_code=500, detail=f"Erreur traitement batch : {str(e)}")
+    output = io.StringIO()
+    frame.to_csv(output, index=False)
+    at_risk_count = sum(predictions)
+    log.info(
+        "Batch classified: %s/%s rows as synthetic class 1",
+        at_risk_count,
+        len(frame),
+    )
+    return StreamingResponse(
+        iter([output.getvalue()]),
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="predictions_{Path(file.filename).name}"'
+        },
+    )

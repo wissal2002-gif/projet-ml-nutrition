@@ -13,18 +13,15 @@ import requests
 import pandas as pd
 import json
 import io
+import os
 
 # ─────────────────────────────────────────────
 # CONFIGURATION
 # ─────────────────────────────────────────────
-# Remplace :
-API_URL = "http://api:8000"  # Docker network
-
-# Par :
-API_URL = "http://localhost:8000"  # Local dev
+API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 st.set_page_config(
-    page_title="🍎 Risque Diabétique Alimentaire",
+    page_title="DiabetAlert — risque synthétique",
     page_icon="🍎",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -89,84 +86,56 @@ with st.sidebar:
 # ─────────────────────────────────────────────
 st.markdown("""
 <div class="main-header">
-    <h1>🍎 DiabetAlert — Prédiction du Risque Diabétique</h1>
-    <p>Identifiez rapidement si un aliment est à risque glycémique pour les personnes diabétiques</p>
+    <h1>DiabetAlert — Classification d'un risque glycémique synthétique</h1>
+    <p>Prototype pédagogique : le modèle apprend à reproduire une étiquette créée par une règle.</p>
 </div>
 """, unsafe_allow_html=True)
+st.warning(
+    "Le résultat indique l'étiquette (0 ou 1) que le modèle associe aux caractéristiques "
+    "saisies. Ce n'est ni une mesure de glycémie ni une estimation du risque de diabète."
+)
 
 # ═══════════════════════════════════════════════════════════════
 # PAGE 1 — PRÉDICTION UNITAIRE
 # ═══════════════════════════════════════════════════════════════
 if page == "🔍 Prédiction unitaire":
 
-    st.subheader("Saisissez les informations nutritionnelles de l'aliment")
-    st.caption("Toutes les valeurs sont pour 100g de produit")
+    st.subheader("Saisissez les variables utilisées par le modèle expérimental")
+    st.caption("Les variables ayant servi à créer la cible sont exclues du modèle.")
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("**🍬 Glucides & Sucres**")
-        carbohydrates_g = st.number_input(
-            "Glucides (g/100g)", min_value=0.0, max_value=100.0, value=30.0, step=0.1)
-        sugars_g = st.number_input(
-            "Sucres simples (g/100g)", min_value=0.0, max_value=100.0, value=15.0, step=0.1)
-        fiber_g = st.number_input(
-            "Fibres (g/100g)", min_value=0.0, max_value=50.0, value=2.0, step=0.1)
-        energy_kcal = st.number_input(
-            "Énergie (kcal/100g)", min_value=0.0, max_value=900.0, value=250.0, step=1.0)
-
-    with col2:
-        st.markdown("**🧈 Lipides & Protéines**")
+        st.markdown("**Valeurs nutritionnelles pour 100 g**")
         fat_g = st.number_input(
             "Lipides (g/100g)", min_value=0.0, max_value=100.0, value=10.0, step=0.1)
         saturated_fat_g = st.number_input(
             "Graisses saturées (g/100g)", min_value=0.0, max_value=100.0, value=3.0, step=0.1)
-        proteins_g = st.number_input(
-            "Protéines (g/100g)", min_value=0.0, max_value=100.0, value=5.0, step=0.1)
         salt_g = st.number_input(
             "Sel (g/100g)", min_value=0.0, max_value=50.0, value=0.5, step=0.1)
-
-    with col3:
-        st.markdown("**🏷️ Qualité nutritionnelle**")
-        nova_group = st.selectbox(
-            "Nova Group (transformation)",
-            options=[1.0, 2.0, 3.0, 4.0],
-            format_func=lambda x: {
-                1.0: "1 — Non transformé (fruits, légumes...)",
-                2.0: "2 — Ingrédients culinaires",
-                3.0: "3 — Transformé (conserves, fromage...)",
-                4.0: "4 — Ultra-transformé (chips, sodas...)"
-            }[x],
-            index=2
-        )
-        nutriscore_numeric = st.selectbox(
-            "Nutri-Score",
-            options=[1, 2, 3, 4, 5],
-            format_func=lambda x: {
-                1: "A — Excellent", 2: "B — Bon",
-                3: "C — Moyen", 4: "D — Mauvais", 5: "E — Très mauvais"
-            }[x],
-            index=2
-        )
         additives_count = st.number_input(
             "Nombre d'additifs", min_value=0, max_value=50, value=2, step=1)
 
+    with col2:
+        st.markdown("**Métadonnées produit**")
+        is_organic = st.checkbox("Produit biologique", value=False)
+        category = st.text_input(
+            "Catégorie du produit",
+            value="snacks",
+            help="Exemples : snacks, beverages, dairies, Candy.",
+        )
+
     st.markdown("---")
-    predict_btn = st.button("🔍 Analyser le risque diabétique", use_container_width=True)
+    predict_btn = st.button("Classer (expérimental)", use_container_width=True)
 
     if predict_btn:
         payload = {
-            "energy_kcal":       energy_kcal,
-            "carbohydrates_g":   carbohydrates_g,
-            "sugars_g":          sugars_g,
             "fat_g":             fat_g,
             "saturated_fat_g":   saturated_fat_g,
-            "proteins_g":        proteins_g,
             "salt_g":            salt_g,
-            "fiber_g":           fiber_g,
-            "nova_group":        nova_group,
-            "nutriscore_numeric": nutriscore_numeric,
-            "additives_count":   additives_count
+            "additives_count":   additives_count,
+            "is_organic":        int(is_organic),
+            "category":          category,
         }
 
         with st.spinner("Analyse en cours..."):
@@ -177,33 +146,28 @@ if page == "🔍 Prédiction unitaire":
                     pred   = result["prediction"]
                     proba  = result["probability"]
                     label  = result["prediction_label"]
-                    conf   = result["confidence"]
-                    risk   = result["risk_level"]
                     thresh = result["threshold"]
 
                     st.markdown("---")
-                    st.subheader("📊 Résultat de l'analyse")
+                    st.subheader("Résultat de classification synthétique")
 
                     if pred == 1:
                         st.markdown(f"""
                         <div class="risk-high">
                             <h2>🔴 {label}</h2>
-                            <h3>Probabilité de risque : {proba*100:.1f}%</h3>
-                            <p>Niveau de risque : <strong>{risk}</strong></p>
-                            <p>Confiance : <strong>{conf.upper()}</strong> | Seuil utilisé : {thresh}</p>
+                            <h3>Score de classe 1 : {proba*100:.1f}%</h3>
+                            <p>Seuil de décision : {thresh}</p>
                         </div>
                         """, unsafe_allow_html=True)
-                        st.warning("⚠️ Cet aliment présente un risque glycémique élevé pour les personnes diabétiques.")
                     else:
                         st.markdown(f"""
                         <div class="risk-low">
                             <h2>✅ {label}</h2>
-                            <h3>Probabilité de risque : {proba*100:.1f}%</h3>
-                            <p>Niveau de risque : <strong>{risk}</strong></p>
-                            <p>Confiance : <strong>{conf.upper()}</strong> | Seuil utilisé : {thresh}</p>
+                            <h3>Score de classe 1 : {proba*100:.1f}%</h3>
+                            <p>Seuil de décision : {thresh}</p>
                         </div>
                         """, unsafe_allow_html=True)
-                        st.success("✅ Cet aliment est compatible avec un régime diabétique.")
+                    st.info(result["target_note"])
 
                     # Détails
                     with st.expander("📋 Détails nutritionnels saisis"):
@@ -224,22 +188,20 @@ if page == "🔍 Prédiction unitaire":
 # ═══════════════════════════════════════════════════════════════
 elif page == "📁 Prédiction par lot":
 
-    st.subheader("📁 Prédiction par lot — Upload CSV")
-    st.info("Uploadez un fichier CSV contenant les colonnes nutritionnelles. Le fichier sera enrichi des prédictions.")
+    st.subheader("📁 Classification par lot — Upload CSV")
+    st.info(
+        "Le CSV doit contenir fat_g, saturated_fat_g, salt_g, additives_count, "
+        "is_organic et category. Le modèle renvoie une classe synthétique, pas un diagnostic."
+    )
 
     # Template CSV
     template_data = {
-        "energy_kcal": [450.0, 85.0],
-        "carbohydrates_g": [65.0, 12.0],
-        "sugars_g": [35.0, 2.0],
         "fat_g": [15.0, 3.0],
         "saturated_fat_g": [5.0, 0.5],
-        "proteins_g": [6.0, 8.0],
         "salt_g": [0.8, 0.2],
-        "fiber_g": [1.5, 3.0],
-        "nova_group": [4.0, 1.0],
-        "nutriscore_numeric": [4, 2],
-        "additives_count": [8, 0]
+        "additives_count": [8, 0],
+        "is_organic": [0, 1],
+        "category": ["snacks", "beverages"],
     }
     template_df = pd.DataFrame(template_data)
 
@@ -256,7 +218,7 @@ elif page == "📁 Prédiction par lot":
     uploaded_file = st.file_uploader(
         "Choisissez votre fichier CSV",
         type=["csv"],
-        help="Le CSV doit contenir les colonnes nutritionnelles"
+        help="Le CSV doit contenir les six colonnes du nouveau modèle expérimental."
     )
 
     if uploaded_file:
@@ -275,16 +237,20 @@ elif page == "📁 Prédiction par lot":
                     )
                     if resp.status_code == 200:
                         result_df = pd.read_csv(io.StringIO(resp.content.decode("utf-8")))
-                        at_risk = (result_df["diabetic_risk"] == 1).sum()
+                        at_risk = (result_df["synthetic_class"] == 1).sum()
 
-                        st.success(f"✅ Analyse terminée ! {at_risk}/{len(result_df)} aliments à risque ({at_risk/len(result_df)*100:.1f}%)")
+                        st.success(
+                            f"Classification terminée : classe synthétique 1 pour "
+                            f"{at_risk}/{len(result_df)} aliments "
+                            f"({at_risk/len(result_df)*100:.1f}%)."
+                        )
 
                         col1, col2, col3 = st.columns(3)
                         col1.metric("Total analysés", len(result_df))
-                        col2.metric("À risque 🔴", at_risk)
-                        col3.metric("Non risque ✅", len(result_df) - at_risk)
+                        col2.metric("Classe synthétique 1", at_risk)
+                        col3.metric("Classe synthétique 0", len(result_df) - at_risk)
 
-                        st.dataframe(result_df[["diabetic_risk","risk_probability","risk_label"]].head(20),
+                        st.dataframe(result_df[["synthetic_class","class1_probability","synthetic_class_label"]].head(20),
                                     use_container_width=True)
 
                         st.download_button(
@@ -315,7 +281,7 @@ elif page == "ℹ️ À propos du modèle":
 
             col1, col2 = st.columns(2)
             with col1:
-                st.markdown("**📊 Performance sur le jeu de test**")
+                st.markdown("**📊 Évaluation sur la cible synthétique (test)**")
                 metrics = {
                     "F1-score": info["f1_test"],
                     "Recall": info["recall_test"],
@@ -335,6 +301,7 @@ elif page == "ℹ️ À propos du modèle":
             st.markdown("---")
             st.markdown("**📋 Features utilisées**")
             st.write(info["features"])
+            st.info(info["target_note"])
 
     except Exception:
         st.error("❌ Impossible de récupérer les infos du modèle.")
@@ -343,14 +310,13 @@ elif page == "ℹ️ À propos du modèle":
     st.markdown("""
     ### ⚠️ Limites du modèle
 
-    - Ce modèle est basé sur des données nutritionnelles publiques (Open Food Facts + USDA).
-    - Il ne remplace pas l'avis d'un médecin ou d'un diététicien.
-    - Les prédictions sont optimisées pour minimiser les faux négatifs (seuil = 0.16).
-    - Nova Group manquant pour ~35% des produits → imputation par le mode.
+    - La cible d'entraînement est une règle synthétique et non une mesure glycémique clinique.
+    - Les scores et classes ne constituent pas un avis médical et ne doivent pas guider un traitement.
+    - Le modèle utilise seulement les lipides, les graisses saturées, le sel, le nombre d'additifs, le statut biologique et la catégorie.
+    - Une catégorie absente de l'entraînement est traitée comme inconnue par l'encodeur.
 
     ### 📚 Sources
 
     - **Open Food Facts** : world.openfoodfacts.org
     - **USDA FoodData Central** : fdc.nal.usda.gov
-    - **Référence médicale** : ADA (American Diabetes Association)
     """)

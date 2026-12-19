@@ -1,3 +1,7 @@
-# This file lists the dependencies for the project. You can install them using:
+# Data collection and reproducible model audit
 requests>=2.31.0
-pandas>=2.0.0
+pandas==3.0.2
+numpy==2.4.4
+scikit-learn==1.8.0
+imbalanced-learn==0.14.1
+joblib==1.5.3

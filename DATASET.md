@@ -14,7 +14,7 @@
 | **Date de collecte** | Mai 2026 |
 | **Version** | 2.0 |
 | **Format** | CSV (UTF-8) |
-| **Fichiers** | `data/dataset.csv` (complet) · `data/sample.csv` (100 lignes) |
+| **Fichiers** | `data/dataset.csv` (complet) · `data/sample.csv` (échantillon API à 6 colonnes) |
 
 ---
 
@@ -96,6 +96,8 @@ Ce dataset a été constitué pour entraîner un modèle de **classification sup
 | `salt_g` | Float | Sel | 0 – 10 | g/100g | Hypertension associée DT2 |
 | `fiber_g` | Float | Fibres alimentaires | 0 – 20 | g/100g | ✅ Protecteur — ralentit glucose |
 
+Pour USDA, le sodium mesuré en mg/100g est converti en équivalent sel en g/100g (`sodium_mg × 2.5 / 1000`). Open Food Facts fournit directement le sel en g/100g.
+
 #### Variables catégorielles
 
 | Nom | Type | Description métier | Valeurs | Pertinence diabète |
@@ -124,11 +126,11 @@ Ce dataset a été constitué pour entraîner un modèle de **classification sup
 | **Nom** | `diabetic_risk` |
 | **Type** | Binaire (entier) |
 | **Valeurs** | `0` = non risque · `1` = à risque |
-| **Référence** | ADA (American Diabetes Association) |
+| **Origine** | Étiquette synthétique calculée par une règle heuristique du projet; aucune mesure clinique indépendante |
 
 #### Règle de construction
 
-La variable cible est construite par un **score de risque** basé sur les seuils ADA :
+La variable cible est construite par un score heuristique inspiré de seuils nutritionnels, mais ce score n'est pas un diagnostic ADA validé ni un label médical :
 
 ```
 score = 0
@@ -156,7 +158,7 @@ sinon          →  diabetic_risk = 0  (non risque)
 
 ---
 
-### Distribution des classes
+### Distribution des classes de l'export historique
 
 | Classe | Label | Nombre de lignes | Ratio |
 |---|---|---|---|
@@ -164,17 +166,9 @@ sinon          →  diabetic_risk = 0  (non risque)
 | **1** | À risque (diabétique) | 2 730 | 22.8% |
 | **Total** | — | 11 970 | 100% |
 
-```
-Distribution de la variable cible diabetic_risk
-================================================
+Ces comptes décrivent l'export d'origine et non une distribution de diagnostics médicaux. L'audit reproductible dédoublonne par nom normalisé dans chaque source avant le split, recalcule la charge glycémique depuis sa formule et recalcule la cible à partir de la règle `score >= 8`. Il obtient **11 526 lignes** : classe 0 = 8 858, classe 1 = 2 668. L'audit retire 444 doublons, recalcule 119 valeurs `glycemic_load` incohérentes avec la formule documentée et corrige une étiquette. Les identifiants stables de produit n'étant pas conservés dans `dataset.csv`, le dédoublonnage exact par identifiant de source n'est pas possible dans cet audit.
 
-Non risque (0) ████████████████████████████████████████  77.2%  (9 240)
-À risque   (1) ████████████                              22.8%  (2 730)
-
-Ratio classe minoritaire : 22.8% ✅ (contrainte 5–25% respectée)
-```
-
-**Justification du déséquilibre :** Dans la réalité, la majorité des aliments disponibles dans les bases de données sont des aliments de base (légumes, viandes, produits laitiers nature) dont le profil glycémique est acceptable. Seule une minorité — sucreries, boissons sucrées, céréales raffinées, ultra-transformés — présente un risque glycémique élevé pour les diabétiques. Ce déséquilibre est donc **naturel et réaliste**, non artificiel.
+Les proportions observées résultent notamment de la règle de labellisation et de la sélection des aliments collectés; elles ne démontrent pas la prévalence réelle du risque dans l'ensemble des aliments.
 
 ---
 

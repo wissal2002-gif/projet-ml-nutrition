@@ -1,0 +1,195 @@
+{
+  "random_state": 42,
+  "target_definition": "Rule-derived synthetic label: score >= 8. It is not a clinical outcome.",
+  "label_rule_mismatches_corrected": 1,
+  "label_rule_mismatch_examples": [
+    {
+      "source": "USDA",
+      "product_name": "CONFETTI POPPING CANDY WITH A CANDY COATING, CONFETTI",
+      "diabetic_risk": 0,
+      "rule_label": 1
+    }
+  ],
+  "stored_glycemic_load_formula_mismatches": 119,
+  "original_rows": 11970,
+  "deduplicated_rows": 11526,
+  "source_rows_after_deduplication": {
+    "OFF": 8176,
+    "USDA": 3350
+  },
+  "duplicates_removed_before_split": 444,
+  "duplicate_key": "normalized product_name within source (stable source IDs unavailable in dataset.csv)",
+  "rule_features_excluded_from_X": [
+    "carbohydrates_g",
+    "energy_kcal",
+    "fiber_g",
+    "glycemic_load",
+    "is_high_fiber",
+    "is_high_sugar",
+    "nova_group",
+    "nutriscore_numeric",
+    "proteins_g",
+    "sugar_category",
+    "sugar_fiber_ratio",
+    "sugars_g"
+  ],
+  "features_used": [
+    "fat_g",
+    "saturated_fat_g",
+    "salt_g",
+    "additives_count",
+    "is_organic",
+    "category"
+  ],
+  "class_distribution": {
+    "0": 8858,
+    "1": 2668
+  },
+  "split_sizes": {
+    "train": 8067,
+    "validation": 1730,
+    "test": 1729
+  },
+  "baseline_rule": {
+    "meaning": "Tautological reference: same documented rule used to create y.",
+    "cv_train_mean": {
+      "f1": 1.0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "test": {
+      "f1": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          1329,
+          0
+        ],
+        [
+          0,
+          400
+        ]
+      ]
+    }
+  },
+  "baseline_naive": {
+    "meaning": "Always predicts class 1; no features or fitted decision threshold.",
+    "cv_train_mean": {
+      "f1": 0.37604416142135266,
+      "recall": 1.0,
+      "precision": 0.2315606391993184
+    },
+    "test": {
+      "f1": 0.3757632691404415,
+      "recall": 1.0,
+      "precision": 0.2313475997686524,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          0,
+          1329
+        ],
+        [
+          0,
+          400
+        ]
+      ]
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "cv_train_mean": {
+        "f1": 0.6982083141658354,
+        "recall": 0.8340382216742412,
+        "precision": 0.6007064950836448
+      },
+      "cv_train_std": {
+        "f1": 0.02138151101754638,
+        "recall": 0.02313363206253231,
+        "precision": 0.024391924332020174
+      },
+      "validation_threshold_max_f1": 0.5769582154770824,
+      "validation": {
+        "f1": 0.7096774193548387,
+        "recall": 0.825,
+        "precision": 0.6226415094339622,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            1130,
+            200
+          ],
+          [
+            70,
+            330
+          ]
+        ]
+      },
+      "test": {
+        "f1": 0.720682302771855,
+        "recall": 0.845,
+        "precision": 0.6282527881040892,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            1129,
+            200
+          ],
+          [
+            62,
+            338
+          ]
+        ]
+      },
+      "test_probability_metrics": {
+        "pr_auc": 0.7690161369449596
+      }
+    },
+    "random_forest": {
+      "cv_train_mean": {
+        "f1": 0.7362910207534691,
+        "recall": 0.8292096170664219,
+        "precision": 0.6622442068341544
+      },
+      "cv_train_std": {
+        "f1": 0.015046195072080786,
+        "recall": 0.025166450050510318,
+        "precision": 0.011307380201094851
+      },
+      "validation_threshold_max_f1": 0.471614249630249,
+      "validation": {
+        "f1": 0.7486278814489572,
+        "recall": 0.8525,
+        "precision": 0.6673189823874756,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            1160,
+            170
+          ],
+          [
+            59,
+            341
+          ]
+        ]
+      },
+      "test": {
+        "f1": 0.7459105779716467,
+        "recall": 0.855,
+        "precision": 0.6615087040618955,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            1154,
+            175
+          ],
+          [
+            58,
+            342
+          ]
+        ]
+      },
+      "test_probability_metrics": {
+        "pr_auc": 0.8513441683834283
+      }
+    }
+  },
+  "selected_model": "random_forest",
+  "test_set_used_for": "one final evaluation after CV model selection and validation threshold tuning"
+}

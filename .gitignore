@@ -1,6 +1,11 @@
 # Données brutes (trop lourdes pour Git)
 data/raw/
 data/dataset.csv
+data/processed/
+
+# Artefacts generes par l'audit
+reports/leakage_audit_dataset.csv
+reports/reduced_feature_model.joblib
 
 # Logs
 *.log
@@ -9,6 +14,20 @@ data/dataset.csv
 __pycache__/
 *.pyc
 .env
+.env.*
+!.env.example
+.venv/
+.venv-*/
+venv/
+.ipynb_checkpoints/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials.json
+secrets.json
 
 # VS Code
 .vscode/
